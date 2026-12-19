@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffb703">
+<title>Charlotte's Web 原版逐章阅读 · KET→PET</title>
+<style>
+  :root{--bg:#fff8e7;--card:#fff;--ink:#2b2b2b;--muted:#7a7a7a;--brand:#ffb703;--brand2:#fb8500;
+        --line:#f1e2c5;--good:#2a9d8f;--bad:#e76f51;--shadow:0 6px 18px rgba(0,0,0,.08);--spider:#8a5a00}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       background:linear-gradient(180deg,#fff8e7,#fff);color:var(--ink);padding-bottom:70px}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,248,231,.96);backdrop-filter:blur(6px);
+         border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+  header h1{font-size:15px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{font-size:10.5px;background:#fff3cd;color:#8a6d00;padding:3px 8px;border-radius:999px;border:1px solid #ffe08a}
+  .wrap{max-width:760px;margin:0 auto;padding:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;box-shadow:var(--shadow)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);
+        position:sticky;top:44px;z-index:20}
+  .tab{flex:0 0 auto;padding:7px 11px;border-radius:999px;font-size:12.5px;background:#f4f4f4;color:#555;border:1px solid #eee;white-space:nowrap}
+  .tab.on{background:var(--brand);color:#3a2d00;border-color:#f4a900;font-weight:600}
+  .page{display:none}.page.on{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h2{font-size:18px;margin:4px 0 8px}h3{font-size:14.5px;margin:12px 0 5px;color:var(--spider)}
+  p,li{line-height:1.7;font-size:13.5px}.muted{color:var(--muted);font-size:12px}
+  .btn{display:inline-flex;align-items:center;gap:5px;border:none;border-radius:9px;padding:8px 11px;font-size:12.5px;
+       background:var(--brand);color:#3a2d00;font-weight:600;cursor:pointer}
+  .btn.sec{background:#f1f1f1;color:#333}.btn.ok{background:var(--good);color:#fff}.btn.sm{padding:5px 8px;font-size:11.5px}
+  .btn:active{transform:scale(.97)}
+  .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .word{font-weight:700;font-size:15px}.phon{color:#8a5a00;font-size:12px;margin-left:5px}
+  .pos{font-size:10.5px;background:#eef7f5;color:#2a9d8f;padding:2px 6px;border-radius:999px;margin-left:5px}
+  .ex{background:#fafafa;border-left:3px solid var(--brand);padding:7px 9px;border-radius:6px;margin:5px 0;font-size:12.5px}
+  .colloc{font-size:12px;color:#555;background:#fff7e0;padding:3px 7px;border-radius:6px;display:inline-block;margin:3px 4px 3px 0}
+  .spk{cursor:pointer;padding:1px 3px}
+  .q{background:#fcfcff;border:1px solid #ececec;border-radius:9px;padding:9px;margin:7px 0}
+  .stem{font-weight:600;font-size:13px;margin-bottom:5px}
+  .opt{padding:6px 8px;border:1px solid #eee;border-radius:7px;margin:4px 0;font-size:12.5px;cursor:pointer}
+  .opt.sel{border-color:var(--brand);background:#fff7e0}.opt.right{border-color:var(--good);background:#e9f7f4}
+  .opt.wrong{border-color:var(--bad);background:#fdeeeb}
+  .tag{font-size:10.5px;padding:2px 6px;border-radius:999px;background:#eef7f5;color:#2a9d8f;margin-left:5px}
+  .meter{height:8px;background:#eee;border-radius:999px;overflow:hidden;margin:6px 0}
+  .meter>i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#fb8500);width:0%}
+  .stars{font-size:20px;letter-spacing:2px;color:#f4a900}
+  .note{width:100%;min-height:60px;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12.5px;font-family:inherit}
+  .chap{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff;cursor:pointer}
+  .chap .num{flex:0 0 34px;height:34px;border-radius:50%;background:#fff3cd;color:#8a6d00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .chap .info{flex:1}.chap .info b{font-size:13px}.chap .info div{font-size:11px;color:var(--muted)}
+  .chap .done{color:var(--good);font-size:16px}
+  .subtabs{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+  .subtab{padding:5px 9px;border-radius:8px;font-size:11.5px;background:#f4f4f4;border:1px solid #eee}
+  .subtab.on{background:#fb8500;color:#fff;border-color:#fb8500}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+        display:flex;justify-content:space-around;padding:7px 0;font-size:10.5px;color:#888;z-index:30}
+  .foot div{text-align:center;cursor:pointer}.foot div.on{color:#fb8500;font-weight:600}
+  .sent{background:#f3f9f7;border:1px solid #d7efe9;border-radius:9px;padding:9px;margin:7px 0;font-size:12.5px}
+  .sent .en{font-weight:600;font-size:13px;margin-bottom:4px}
+  .sent .zh{color:var(--muted);font-size:12px;margin-bottom:5px}
+  .sent .pt{padding:4px 0;border-top:1px dashed #d7efe9;margin-top:4px}
+  .sent .pt b{color:#2a9d8f;font-size:11.5px}
+  .grambox{background:#f3f9f7;border:1px solid #d7efe9;border-radius:9px;padding:9px;margin:6px 0;font-size:12.5px}
+  .site{font-size:11px;color:#aaa;text-align:center;padding:8px}
+  .webword{display:inline-block;background:#fff7e0;border:1px dashed #f4c76e;border-radius:8px;padding:5px 9px;margin:3px;font-weight:700;color:#8a5a00}
+  .scorebadge{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef7f5;color:#2a9d8f;margin-left:6px}
+  /* 游戏化 */
+  .gcard{flex:1 1 44%;background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:10px;
+        text-align:center;cursor:pointer;box-shadow:var(--shadow)}
+  .gcard:active{transform:scale(.97)}
+  .key{display:inline-block;padding:6px 9px;background:#fff;border:1px solid #f4a900;border-radius:7px;
+       font-size:13px;cursor:pointer;visibility:visible}
+  .key.on{background:#fff3cd;font-weight:600}
+  .slot{display:inline-block;min-width:22px;min-height:24px;border-bottom:2px solid #f4a900;text-align:center;font-weight:700;font-size:14px;padding:0 3px}
+  .slot.right{border-color:var(--good);color:var(--good)}.slot.wrong{border-color:var(--bad);color:var(--bad)}
+  #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;
+         background:rgba(0,0,0,.82);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;z-index:80;transition:.25s}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #starPop{position:fixed;right:14px;top:60px;background:#fff3cd;border:1px solid #f4a900;color:#8a6d00;
+           font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;z-index:80;opacity:0;transition:.3s}
+  #starPop.on{opacity:1;transform:translateY(6px)}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+  body.speaking .spk{animation:pulse .8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .gpbar{display:flex;gap:8px;align-items:center;background:#fff8e7;border:1px solid var(--line);
+         border-radius:10px;padding:7px 10px;font-size:12px;margin:8px 10px}
+  .gpbar b{color:#fb8500}
+</style>
+</head>
+<body>
+
+<div id="ttsBar" onclick="unlockAudio()" style="display:none;position:sticky;top:0;z-index:60;background:#ffe066;color:#5b4a00;font-size:12.5px;padding:9px 12px;text-align:center;font-weight:600">👆 点这里开启朗读（浏览器需要先点一下才允许出声）</div>
+<div id="ttsDiag" style="display:none;margin:8px 10px;padding:10px;background:#fff4f2;border:1px solid #ffc9bd;border-radius:10px;font-size:12px"></div>
+<div id="toast"></div><div id="starPop"></div><div id="fx"></div>
+<header>
+  <h1>🕸 Charlotte's Web 原版逐章阅读</h1>
+  <span class="badge">KET→PET · A2–B1</span>
+</header>
+
+<div class="tabs" id="tabs">
+  <div class="tab on" data-p="home">🏠导读</div>
+  <div class="tab" data-p="chapters">📚22章</div>
+  <div class="tab" data-p="quiz">🎯测验</div>
+  <div class="tab" data-p="check">⭐打卡</div>
+</div>
+
+<div class="gpbar">⭐ <b id="gpStar">0</b>　<span id="gpLv">🐛 小毛虫</span>　<span class="muted" id="gpNext"></span></div><div class="wrap">
+
+<section class="page on" id="home">
+  <div class="card">
+    <h2>🕷 优秀写作造就优秀读者</h2>
+    <p>E·B·怀特《Charlotte's Web》原版逐章阅读器，专为 <b>KET→PET（A2→B1）</b> 孩子设计。<b>每一章</b>都有：认识单词（可播读）+ 阅读理解检测（选择题可判分）+ 重点句子语法分析。</p>
+    <p class="muted">建议：每天1章 → 学8词 → 做5道阅读检测 → 学3个重点句语法 → 打卡。22章约3周。</p>
+  </div>
+  <div class="card">
+    <h3>📖 故事速览</h3>
+    <p>落脚猪 Wilbur 被 Fern 救下，住进谷仓结识蜘蛛 Charlotte。当 Wilbur 面临被宰杀的命运，Charlotte 用蛛网织出神奇文字救了他，却在集市产卵后悄然离世，后代留守谷仓延续友情。</p>
+    <h3>🎯 四大主题</h3>
+    <p>🤝 真正的友谊 · 🕯 生命的尊严 · 📜 承诺与牺牲 · 🌱 希望与延续</p>
+  </div>
+  <div class="card">
+    <h3>🕸 蛛网四词（全书灵魂）</h3>
+    <p>
+      <span class="webword">SOME PIG <span class="spk" data-say="SOME PIG">🔊</span></span>
+      <span class="webword">TERRIFIC <span class="spk" data-say="TERRIFIC">🔊</span></span>
+      <span class="webword">RADIANT <span class="spk" data-say="RADIANT">🔊</span></span>
+      <span class="webword">HUMBLE <span class="spk" data-say="HUMBLE">🔊</span></span>
+    </p>
+    <p class="muted">这四个词一步步把 Wilbur 从“普通的猪”变成“奇迹”，也照见了人性的虚荣与善良。</p>
+  </div>
+  <div class="card">
+    <h3>🔊 朗读说明</h3>
+    <p>点单词/句子旁的 <b>🔊</b> 即朗读（手机自带英语语音，离线可用）。首次没声音：先点一下页面，确认<b>媒体音量不为0、未静音</b>。</p>
+  </div>
+</section>
+
+<section class="page" id="chapters">
+  <div class="card">
+    <h2>📚 22章 · 逐章精读</h2>
+    <p class="muted">每章都有：📖认识单词 · 📝阅读理解检测 · 📐重点句子语法。读完可打卡。</p>
+  </div>
+  <div id="chapList"></div>
+</section>
+
+<section class="page" id="detail">
+  <div class="card">
+    <div class="row"><button class="btn sec sm" id="backChap">← 返回章节</button><span class="badge" id="dStage"></span></div>
+    <h2 id="dTitle"></h2>
+    <p class="muted" id="dSummary"></p>
+    <div class="subtabs" id="subtabs">
+      <div class="subtab on" data-s="v">📖认识单词</div>
+      <div class="subtab" data-s="r">📝阅读理解</div>
+      <div class="subtab" data-s="g">📐重点语法</div>
+    </div>
+  </div>
+  <div id="dv"></div><div id="dr" style="display:none"></div><div id="dg" style="display:none"></div>
+</section>
+
+<section class="page" id="game"><div id="gameHub"></div><div id="gamePlay" style="display:none"></div></section>
+<section class="page" id="quiz">
+  <div class="card">
+    <h2>🎯 综合测验 · 8题</h2>
+    <p class="muted">词义/逻辑/语法/主题/象征综合考查。</p>
+    <div id="quizList"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ok" id="submitQuiz">提交评分</button>
+      <button class="btn sec" id="resetQuiz">重做</button>
+    </div>
+    <div id="quizResult" class="muted"></div>
+  </div>
+</section>
+
+<section class="page" id="check">
+  <div class="card">
+    <h2>⭐ 22天阅读打卡</h2>
+    <div class="stars" id="stars"></div>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="muted" id="progText"></p>
+    <div class="row">
+      <button class="btn" id="checkToday">✅ 今天读完了</button>
+      <button class="btn sec" id="resetCheck">重置</button>
+    </div>
+    <p class="muted" style="margin-top:6px">每读完一章，也可在「📚22章」页对应章节点“标记读完”。</p>
+  </div>
+  <div class="card">
+    <h3>📓 读书笔记</h3>
+    <textarea class="note" id="note" placeholder="最打动我的一句原文 / 新学的词 / 我的疑问..."></textarea>
+    <button class="btn" id="saveNote" style="margin-top:7px">💾 保存笔记</button>
+    <div id="noteList" class="muted" style="margin-top:7px"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="foot" id="foot">
+  <div data-p="game" onclick="pageGame()">🎮<br>游戏</div>
+  <div class="on" data-p="home">🏠<br>导读</div>
+  <div data-p="chapters">📚<br>22章</div>
+  <div data-p="quiz">🎯<br>测验</div>
+  <div data-p="check">⭐<br>打卡</div>
+</div>
+<div class="site">原版逐章阅读版 · 每章含阅读理解检测+重点句子语法 · 单文件</div>
+
+<script>
+/* ===== TTS ===== */
+let voice=null;
+/* ===== 语音引擎：多重兜底 + 诊断 ===== */
+const TTS={ok:('speechSynthesis' in window),voice:null,voices:[],unlocked:false,
+  cfg:{rate:.85,pitch:1,vol:1},queue:[],timer:null,diag:null,fail:0,lastErr:''};
+function pickVoice(){
+  if(!TTS.ok)return;const vs=speechSynthesis.getVoices()||[];TTS.voices=vs.filter(v=>/^en/i.test(v.lang));
+  const pref=['Google US English','Microsoft natural voice','Samantha','Karen','Daniel','Microsoft David'];
+  for(const n of pref){const f=TTS.voices.find(v=>(v.name||'').includes(n));if(f){TTS.voice=f;return}}
+  TTS.voice=TTS.voices.find(v=>/en-US/i.test(v.lang))||TTS.voices[0]||null;
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}
+function unlockAudio(){
+  if(TTS.unlocked)return;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}
+  TTS.unlocked=true;
+  const c=document.getElementById('ttsBar');if(c)c.style.display='none';
+  toast('🔊 朗读已开启');
+}
+/* ===== 在线发音兜底：本地TTS无嗓音/失败时用真人录音 ===== */
+const ONLINE={
+  au:null,
+  url(t){return 'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(t)+'&type=2';},
+  play(t,opt){
+    try{
+      if(this.au){this.au.pause();this.au=null;}
+      const a=new Audio(this.url(t));this.au=a;
+      a.volume=(TTS.cfg.vol==null?1:TTS.cfg.vol);
+      document.body.classList.add('speaking');
+      a.onended=()=>{document.body.classList.remove('speaking');if(opt&&opt.onend)opt.onend();};
+      a.onerror=()=>{document.body.classList.remove('speaking');
+        if(!(opt&&opt.silent)){TTS.lastErr='online-fail';ttsFail(t,opt);}};
+      const p=a.play();if(p&&p.catch)p.catch(()=>{a.onerror&&a.onerror();});
+      TTS.usedOnline=true;return true;
+    }catch(e){return false;}
+  }
+};
+function hasEnglishVoice(){return TTS.ok&&TTS.voices&&TTS.voices.length>0;}
+function say(t,opt){
+  opt=opt||{};
+  /* 无本地英语嗓音 → 直接用在线真人发音 */
+  if(!hasEnglishVoice()){ if(ONLINE.play(t,opt)) return true; }
+  if(!TTS.ok){ if(ONLINE.play(t,opt)) return true; toast('本设备不支持朗读');return false; }
+  try{speechSynthesis.cancel();}catch(e){}
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';u.rate=opt.rate||TTS.cfg.rate;u.pitch=TTS.cfg.pitch;u.volume=TTS.cfg.vol;
+  if(TTS.voice)u.voice=TTS.voice;
+  let done=false;
+  u.onstart=()=>{done=true;TTS.fail=0;document.body.classList.add('speaking');};
+  u.onend=()=>{document.body.classList.remove('speaking');if(opt.onend)opt.onend();};
+  u.onerror=e=>{document.body.classList.remove('speaking');
+    TTS.fail++;TTS.lastErr=(e&&e.error)||'unknown';
+    if(!opt.silent)ttsFail(t,opt);};
+  try{speechSynthesis.speak(u);}catch(e){ if(!opt._retry){opt._retry=1;ONLINE.play(t,opt);return true;} ttsFail(t,opt); }
+  /* 本地引擎超时没出声 → 自动改用在线真人发音 */
+  setTimeout(()=>{if(!done&&!opt._retry&&!opt.silent){opt._retry=1;ONLINE.play(t,opt);}},1000);
+  return true;
+}
+function ttsFail(t,opt){
+  const msg=(TTS.lastErr||'')+'';
+  if(/not-allowed|not-authorized/i.test(msg)){
+    const b=document.getElementById('ttsBar');if(b)b.style.display='flex';
+    toast('请先点上方黄色提示条开启朗读');return;
+  }
+  if(/interrupted|canceled/i.test(msg))return;
+  let tip='朗读失败';
+  if(/online-fail|synthesis-failed|audio-busy|unavailable/i.test(msg))
+    tip='在线发音也失败，请检查网络后重试';
+  else if(!TTS.voices.length)tip='本地无英语嗓音，已尝试在线发音';
+  const box=document.getElementById('ttsDiag');
+  if(box){box.style.display='block';
+    box.innerHTML='<b>🔊 没声音？按顺序试：</b><ol style="margin:6px 0 0 16px;padding:0">'+
+     '<li>先点页面任意处，再点一次 🔊（浏览器要求先点一下）</li>'+
+     '<li>关掉手机<b>静音键</b>，把<b>媒体音量</b>调大</li>'+
+     '<li>安卓：设置→无障碍/系统→文字转语音→安装<b>英语(美国)</b>语音；iPhone：设置→辅助功能→朗读内容→声音→下载英语</li>'+
+     '<li>还不行：用<b>夸克/Chrome/Safari</b>打开本页，微信内置浏览器可能屏蔽朗读</li></ol>'+
+     '<p class="muted">诊断：支持='+TTS.ok+' 英语嗓音数='+TTS.voices.length+' 错误='+TTS.lastErr+'</p>'+
+     '<button class="btn sm sec" onclick="this.parentNode.style.display=\'none\'">知道了</button>';}
+  toast(tip);
+}
+function stopSpeak(){try{speechSynthesis.cancel();}catch(e){}
+  document.body.classList.remove('speaking');if(TTS.timer)clearTimeout(TTS.timer);
+  const b=document.getElementById('spkAll');if(b)b.textContent='🔊 连续朗读本组';}
+function saySeq(list,i){
+  i=i||0;if(i>=list.length){stopSpeak();toast('✅ 本组朗读完成，+5⭐');GP.add(5,'连续朗读');return;}
+  TTS.timer=setTimeout(()=>say(list[i],{silent:true,onend:()=>saySeq(list,i+1)}),260);
+}
+function bindSpk(root){
+  root.querySelectorAll('[data-say]').forEach(e=>{
+    if(e.dataset.bound)return;e.dataset.bound=1;
+    e.addEventListener('click',ev=>{ev.stopPropagation();unlockAudio();say(e.dataset.say);});
+  });
+}
+function toast(m){const t=document.getElementById('toast');if(!t)return;
+  t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600);}
+
+/* ===== 游戏化：星星 / 等级 / 徽章 / 连击 / 音效 ===== */
+const LV=[['🐛 小毛虫',0],['🕸️ 小织网员',60],['🐷 小猪守护者',150],['🕷️ 蛛网写手',300],
+          ['🏆 集市明星',500],['✨ 文学小达人',800],['🌟 夏洛的传人',1200]];
+const BADGES=[['first_word','📖','初次认词'],['ten_word','🔤','认词10个'],['all_word','📚','全章认词'],
+  ['reader','✅','读完一章'],['reader5','📗','读完5章'],['reader22','📕','读完22章'],
+  ['quiz_perfect','💯','测验满分'],['quiz10','🎯','答对10题'],['streak3','🔥','3天连续'],
+  ['streak7','🔥🔥','7天连续'],['spell','🕸️','拼词过关'],['match','🧩','配对过关'],
+  ['listen','👂','听音辨词'],['order','🔗','句子排序过关'],['noHint','🧠','不提示通关']];
+const GP={
+  get(){return JSON.parse(localStorage.getItem('cw_gp')||'{0:"star",star:0,xp:0,streak:0,last:"",badges:{},m:0}'||'{}')},
+  s:null,
+  init(){this.s=JSON.parse(localStorage.getItem('cw_gp')||'null')||{star:0,xp:0,streak:0,last:'',badges:{},m:0,combo:0,best:0,played:0};
+    if(typeof this.s.star!=='number')this.s.star=0;},
+  save(){localStorage.setItem('cw_gp',JSON.stringify(this.s));this.paint();},
+  add(n,why){this.init();this.s.star+=n;this.s.xp+=n;
+    if(n>0)this.float(n,why);this.save();},
+  float(n,why){const el=document.getElementById('starPop');
+    if(el){el.textContent='+'+n+'⭐'+(why?' '+why:'');el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
+    beep(n>0?880:440);},
+  lv(){this.init();let L=LV[0];for(const x of LV)if(this.s.xp>=x[1])L=x;return L;},
+  next(){this.init();for(const x of LV)if(this.s.xp<x[1])return x;return null;},
+  badge(id){this.init();if(this.s.badges[id])return;
+    this.s.badges[id]=Date.now();this.save();
+    const b=BADGES.find(x=>x[0]=id);
+    toast('🏅 获得徽章：'+(b?b[2]:id));beep(1200);confetti();},
+  paint(){this.init();
+    const s=document.getElementById('gpStar');if(s)s.textContent=this.s.star;
+    const L=this.lv(),e=document.getElementById('gpLv');if(e)e.textContent=L[0];
+    const nx=this.next(),m=document.getElementById('gpMeter');
+    if(m&&nx){const prev=L[1],pct=Math.min(100,Math.round((this.s.xp-prev)/(nx[1]-prev)*100));
+      m.innerHTML='<i style="width:'+pct+'%"></i>';
+      const t=document.getElementById('gpNext');if(t)t.textContent='距 '+nx[0]+' 还差 '+(nx[1]-this.s.xp)+'⭐';}
+    const bc=document.getElementById('gpBadge');
+    if(bc)bc.textContent=Object.keys(this.s.badges).length+'/'+BADGES.length;
+  }
+};
+function beep(f){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  GP.init();beep.c=beep.c||new C();const o=beep.c.createOscillator(),g=beep.c.createGain();
+  o.frequency.value=f;o.type='sine';g.gain.value=.08;o.connect(g);g.connect(beep.c.destination);
+  o.start();g.gain.exponentialRampToValueAtTime(.001,beep.c.currentTime+.18);o.stop(beep.c.currentTime+.2);
+}catch(e){}}
+function confetti(){const c=document.getElementById('fx');if(!c)return;
+  for(let i=0;i<14;i++){const d=document.createElement('i');
+    d.style.cssText='position:absolute;left:'+(30+Math.random()*40)+'%;top:20%;width:7px;height:11px;background:'
+      +['#ffb703','#fb8500','#2a9d8f','#e76f51','#8ecae6'][i%5]+';opacity:.9;transition:all .9s ease-out';
+    c.appendChild(d);requestAnimationFrame(()=>{d.style.transform='translate('+(Math.random()*260-130)+'px,'+(60+Math.random()*180)+'px) rotate('+Math.random()*720+'deg)';d.style.opacity='0';});
+    setTimeout(()=>d.remove(),1000);}}
+function haptic(){if(navigator.vibrate)navigator.vibrate(12);}
+
+/* ===== 章节数据与渲染 ===== */
+function bindSpk(root){root.querySelectorAll('.spk').forEach(s=>s.onclick=()=>say(s.dataset.say));}
+
+/* ===== TABS ===== */
+function pageGame(){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('game').classList.add('on');gameHub();window.scrollTo(0,0);}
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.p===p));
+  document.querySelectorAll('#foot div').forEach(e=>e.classList.toggle('on',e.dataset.p===p));
+  speechSynthesis.cancel();window.scrollTo(0,0);}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.p));
+document.querySelectorAll('#foot div').forEach(t=>t.onclick=()=>go(t.dataset.p));
+
+/* ===== 22 章数据 =====
+   v: 单词  r: 阅读理解选择题(q/opts/ans/exp)  g: 重点句子语法(en/zh/pt要点)  */
+const stages=["① 救猪","① 救猪","① 救猪","① 救猪","② 遇夏洛","② 遇夏洛","② 遇夏洛","② 遇夏洛","③ 奇迹","③ 奇迹","③ 奇迹","③ 奇迹","③ 奇迹","④ 集市","④ 集市","④ 集市","④ 集市","④ 集市","⑤ 牺牲·延续","⑤ 牺牲·延续","⑤ 牺牲·延续","⑤ 牺牲·延续"];
+
+const chaps=[
+{t:"Before Breakfast",cn:"早饭前",s:"Fern 冲进院子，从父亲斧下救下落脚猪 Wilbur。",
+ v:[
+  {w:"runt",p:"/rʌnt/",pos:"n.",ex:"Wilbur was a runt—the smallest pig in the litter.",zh:"落脚猪；一窝中最弱小者",c:["the runt of the litter"]},
+  {w:"litter",p:"/ˈlɪtər/",pos:"n.",ex:"There were eleven pigs in the litter.",zh:"一窝（幼崽）",c:["a litter of pigs"]},
+  {w:"ax",p:"/æks/",pos:"n.",ex:"Mr. Arable went to the barn with an ax.",zh:"斧头",c:["take an ax"]},
+  {w:"blissful",p:"/ˈblɪsfəl/",pos:"adj.",ex:"She thought what a blissful world it was.",zh:"极幸福的",c:["a blissful world"]},
+  {w:"entire",p:"/ɪnˈtaɪər/",pos:"adj.",ex:"She had entire charge of a pig.",zh:"全部的；整个的",c:["entire charge of"]},
+  {w:"object",p:"/əbˈdʒekt/",pos:"v.",ex:"Fern objected loudly to killing the pig.",zh:"反对",c:["object to doing"]},
+  {w:"disgraceful",p:"/dɪsˈɡreɪsfəl/",pos:"adj.",ex:"To kill it was simply disgraceful.",zh:"可耻的；丢脸的",c:["a disgraceful thing"]},
+  {w:"spare",p:"/speər/",pos:"v.",ex:"Fern begged her father to spare the pig.",zh:"饶恕；留下的性命",c:["spare sb's life"]}
+ ],
+ r:[
+  {q:"Why did Mr. Arable decide to kill the runt?",opts:["He hated pigs","It was weak and unlikely to survive","Fern asked him to","It was dangerously sick"],ans:1,exp:"落脚猪天生弱小难养大，父亲出于实用考量而非厌恶。"},
+  {q:"What does Fern's reaction mainly show?",opts:["She is noisy","She has a strong sense of fairness and pity","She wants a pet to show off","She disobeys her father for fun"],ans:1,exp:"她为弱者据理力争，体现公正感与同情心——全书的核心价值。"},
+  {q:"Why does the author call the world 'blissful' at the school bus scene?",opts:["The weather was good","Fern feels responsible and happy about saving Wilbur","School was fun that day","She got a doughnut"],ans:1,exp:"blissful 呼应她救下小猪后的满足与责任感。"},
+  {q:"Mr. Arable finally gives Wilbur to Fern. What does this suggest?",opts:["He is weak-willed","He respects his daughter's conviction","He no longer needs the pig","He fears her shouting"],ans:1,exp:"父亲被说服，是对女儿信念的尊重，不是怕吵。"},
+  {q:"Which phrase best describes how the chapter ends?",opts:["A tragic farewell","A new life beginning","A family argument","A farm routine"],ans:1,exp:"结尾是命名 Wilbur、开始喂养，象征新生命的开始。"}
+ ],
+ g:[
+  {en:"Wilbur was a runt—the smallest pig in the litter.",zh:"Wilbur 是只落脚猪——一窝里最小的一只。",
+   pt:[["同位语","the smallest pig in the litter 作 runt 的同位语，进一步解释。"],["最高级","the smallest 形容词最高级，前加 the。"]]},
+  {en:"Its name is Wilbur, she whispered to herself.",zh:"“它叫 Wilbur，”她对自己轻声说。",
+   pt:[["直接引语","引号内为直接引语，句末用逗号引出说话人。"],["反身代词","to herself 反身代词，表示动作回到主语自身。"]]},
+  {en:"Fern took no notice of the others in the bus.",zh:"Fern 没理会车上其他人。",
+   pt:[["固定搭配","take no notice of = pay no attention to，不理会。"],["否定转移","no 直接修饰名词 notice，语气比 not…any 更强。"]]}
+ ]},
+
+{t:"Wilbur",cn:"小猪威尔伯",s:" Wilbur 有了名字和主人，却在谷仓里过得很无聊，直到一次机会出现。",
+ v:[
+  {w:"appetite",p:"/ˈæpɪtaɪt/",pos:"n.",ex:"The pig had a good appetite.",zh:"食欲",c:["a good appetite"]},
+  {w:"blissful",p:"/ˈblɪsfəl/",pos:"adj.",ex:"It was a blissful world to her.",zh:"幸福的",c:["blissful moments"]},
+  {w:"command",p:"/kəˈmɑːnd/",pos:"v.",ex:"Run! commanded Mrs. Arable.",zh:"命令",c:["command sb to do"]},
+  {w:"comfortable",p:"/ˈkʌmftəbl/",pos:"adj.",ex:"Wilbur wanted a comfortable place.",zh:"舒适的",c:["comfortable home"]},
+  {w:"lonely",p:"/ˈləʊnli/",pos:"adj.",ex:"He felt lonely in the barn.",zh:"孤独的",c:["feel lonely"]},
+  {w:"straw",p:"/strɔː/",pos:"n.",ex:"His bed was made of straw.",zh:"稻草",c:["a bed of straw"]},
+  {w:"trough",p:"/trɒf/",pos:"n.",ex:"He ate from a wooden trough.",zh:"食槽",c:["feeding trough"]},
+  {w:"wallow",p:"/ˈwɒləʊ/",pos:"v.",ex:"Pigs like to wallow in mud.",zh:"（猪）打滚",c:["wallow in mud"]}
+ ],
+ r:[
+  {q:"How is Wilbur's life with Fern described?",opts:["Hard and hungry","Comfortable but dull","Dangerous","Exciting"],ans:1,exp:"吃得好、住得暖，但日复一日单调无聊。"},
+  {q:"What is the main problem Wilbur faces in this chapter?",opts:["Lack of food","Lack of companionship","Fern ignores him","The barn is cold"],ans:1,exp:"核心矛盾不是吃住，而是没有玩伴的孤独。"},
+  {q:"Why does the author describe Wilbur's daily routine in detail?",opts:["To fill space","To show how monotonous his life is, setting up his later longing","To teach farming","To make readers laugh"],ans:1,exp:"细致写重复作息，铺垫后文对友谊的渴望。"},
+  {q:"What can we infer about Fern from this chapter?",opts:["She is growing tired of Wilbur","She truly cares but cannot give him companionship","She wants to sell him","She is afraid of the barn"],ans:1,exp:"她仍关爱 Wilbur，但上学后无法给他同伴。"},
+  {q:"Which word best summarizes Wilbur's mood by the chapter's end?",opts:["Angry","Restless","Fearless","Proud"],ans:1,exp:"他开始躁动不安（restless），想逃出去——引出第三章。"}
+ ],
+ g:[
+  {en:"The pig, although tiny, had a good appetite and caught on quickly.",zh:"这头猪虽小，胃口却好，学得也快。",
+   pt:[["让步状语","although tiny 为省略了主谓的让步状语。"],["插入语","although tiny 作插入语，前后用逗号隔开。"],["并列谓语","had 与 caught on 共用一个主语。"]]},
+  {en:"By the time the bus reached school, Fern had named her pet.",zh:"校车到学校时，Fern 已给宠物起好名字。",
+   pt:[["时间状语从句","by the time 引导时间状语从句。"],["过去完成时","had named 表示在该时间点之前已完成的动作。"]]},
+  {en:"Its name is Wilbur, she whispered to herself.",zh:"“它叫 Wilbur，”她对自己低语。",
+   pt:[["反身代词","to herself 反身代词作状语。"],["直接引语","引号保留原话，语气更亲切。"]]}
+ ]},
+
+{t:"Escape",cn:"逃走",s:" Wilbur 不满被圈养，多次越狱，最后被 Lurvy 用一桶泔水诱捕回栏。",
+ v:[
+  {w:"escape",p:"/ɪˈskeɪp/",pos:"v.",ex:"Wilbur planned his escape.",zh:"逃跑",c:["escape from"]},
+  {w:"fence",p:"/fens/",pos:"n.",ex:"He broke through the fence.",zh:"栅栏",c:["jump over a fence"]},
+  {w:"board",p:"/bɔːd/",pos:"n.",ex:"A loose board let him out.",zh:"木板",c:["a loose board"]},
+  {w:"slop",p:"/slɒp/",pos:"n.",ex:"Lurvy lured him with a pail of slops.",zh:"泔水；剩食",c:["a pail of slops"]},
+  {w:"pail",p:"/peɪl/",pos:"n.",ex:"He carried a pail of feed.",zh:"桶",c:["a pail of"]},
+  {w:"lure",p:"/lʊər/",pos:"v.",ex:"The smell of food lured him back.",zh:"引诱",c:["lure sb into"]},
+  {w:"stubborn",p:"/ˈstʌbən/",pos:"adj.",ex:"Wilbur was stubborn about getting out.",zh:"固执的",c:["as stubborn as a mule"]},
+  {w:"determined",p:"/dɪˈtɜːmɪnd/",pos:"adj.",ex:"He was determined to be free.",zh:"下定决心的",c:["be determined to do"]}
+ ],
+ r:[
+  {q:"Why does Wilbur keep trying to escape?",opts:["He is hungry","He wants freedom and resent being penned","He looks for Fern","He is afraid of the barn"],ans:1,exp:"他不满被圈禁，渴望自由与掌控自己的生活。"},
+  {q:"Why is the escape funny rather than tragic?",opts:["Nobody chases him","The reader sees his plans as pig stubbornness, not real rebellion","He succeeds","Fern helps him"],ans:1,exp:"叙事视角把他写成“固执小猪”，喜剧化处理。"},
+  {q:"What finally makes Wilbur give up and return?",opts:["Fern calls him","A pail of slops","The dog bites him","Darkness"],ans:1,exp:"一桶泔水的气味诱他回栏——食欲战胜自由。"},
+  {q:"What does the chapter suggest about freedom?",opts:["Freedom is easy to keep","The desire for freedom can be strong, but comfort can tame it","Freedom is meaningless","Animals hate freedom"],ans:1,exp:"强烈的自由欲最终被温饱驯服，带点讽刺与真实。"},
+  {q:"Which is the best summary of this chapter's role?",opts:["It introduces the villain","It shows Wilbur's spirit before the bigger crisis","It is pure filler","It ends the story"],ans:1,exp:"展现 Wilbur 不服输的性子，为后文“求生”做性格铺垫。"}
+ ],
+ g:[
+  {en:"Wilbur was determined to get out of the pen.",zh:"Wilbur 下定决心要离开猪圈。",
+   pt:[["be determined to do","固定搭配：下定决心做某事。"],["不定式","to get out 不定式作状语。"]]},
+  {en:"He had no intention of staying in the barnyard.",zh:"他根本没打算待在院子里。",
+   pt:[["have no intention of","固定搭配：无意做某事，of 后接动名词。"],["动名词","staying 作介词 of 的宾语。"]]},
+  {en:"The smell of the slops was more than he could resist.",zh:"泔水的气味让他无法抗拒。",
+   pt:[["比较结构","more than 引导比较，表示超出其能力范围。"],["定语从句","(that) he could resist 修饰 more，关系代词省略。"]]}
+ ]},
+
+{t:"Loneliness",cn:"孤独",s:" Wilbur 无人愿意陪他玩，深夜听到一个细小的声音：愿意做朋友。",
+ v:[
+  {w:"loneliness",p:"/ˈləʊnlinəs/",pos:"n.",ex:"Loneliness came over him.",zh:"孤独",c:["a sense of loneliness"]},
+  {w:"desperate",p:"/ˈdespərət/",pos:"adj.",ex:"He was desperate for a friend.",zh:"极度渴望的；绝望的",c:["be desperate for"]},
+  {w:"gander",p:"/ˈɡændər/",pos:"n.",ex:"The gander refused to play.",zh:"公鹅",c:[]},
+  {w:"lamb",p:"/læm/",pos:"n.",ex:"The lamb would not bother with him.",zh:"羔羊",c:[]},
+  {w:"spite",p:"/spaɪt/",pos:"n.",ex:"The goose spoke out of spite.",zh:"恶意；怨恨",c:["out of spite"]},
+  {w:"cheat",p:"/tʃiːt/",pos:"v.",ex:"The gander thought Wilbur would cheat at games.",zh:"欺骗",c:["cheat at games"]},
+  {w:"miserable",p:"/ˈmɪzrəbl/",pos:"adj.",ex:"Wilbur felt miserable.",zh:"痛苦的；难受的",c:["feel miserable"]},
+  {w:"voice",p:"/vɔɪs/",pos:"n.",ex:"A tiny voice answered him.",zh:"声音",c:["in a low voice"]}
+ ],
+ r:[
+  {q:"Why do the other animals refuse to play with Wilbur?",opts:["They are evil","Each gives a selfish or practical excuse","They fear Fern","They are sleeping"],ans:1,exp:"鸡怕错过食物、鹅怕被骗、羊怕被烦——各自自私的理由。"},
+  {q:"How does the chapter build tension before Charlotte speaks?",opts:["By adding danger","By deepening Wilbur's despair so the voice feels like salvation","By changing the setting","By adding humor only"],ans:1,exp:"先把孤独和绝望推到顶，那句 I will be your friend 才有救赎感。"},
+  {q:"What is significant about the voice being 'tiny'?",opts:["It shows weakness","It contrasts with the huge effect it has","It means Wilbur is dreaming","It shows fear"],ans:1,exp:"微小声音与巨大意义形成反差，暗示平凡中的奇迹。"},
+  {q:"What can we infer about the goose's attitude?",opts:["Kind but busy","Blunt and self-interested","Frightened","Jealous"],ans:1,exp:"鹅直言“去别处问”，生硬且自利。"},
+  {q:"Why is this chapter a turning point?",opts:["Wilbur escapes","It ends the story","It brings Charlotte into the story","Fern leaves"],ans:1,exp:"孤独到极点，夏洛登场，故事由此转向。"}
+ ],
+ g:[
+  {en:"I will be your friend.",zh:"我愿意做你的朋友。",
+   pt:[["will 表意愿","此处 will 不表将来，而表示“愿意”。"],["简单句","主谓宾结构，语气坚定。"]]},
+  {en:"Loneliness came over him.",zh:"孤独感袭上心头。",
+   pt:[["come over","固定短语：（情绪）袭来、支配。"],["抽象名词作主语","抽象名词 Loneliness 作主语，拟人化。"]]},
+  {en:"He was desperate for a friend.",zh:"他极渴望有个朋友。",
+   pt:[["be desperate for","固定搭配：极度渴望某物。"],["形容词短语","介词短语 for a friend 补充说明。"]]}
+ ]},
+
+{t:"Charlotte",cn:"夏洛",s:" Wilbur 只看到一只嗜血的蜘蛛，第二天清晨却发现了美丽的蛛网和真正的朋友。",
+ v:[
+  {w:"spider",p:"/ˈspaɪdər/",pos:"n.",ex:"Charlotte was a large gray spider.",zh:"蜘蛛",c:["a spider web"]},
+  {w:"web",p:"/web/",pos:"n.",ex:"The web glistened in the dawn.",zh:"网",c:["spin a web"]},
+  {w:"bloodthirsty",p:"/ˈblʌdθɜːsti/",pos:"adj.",ex:"Charlotte seemed bloodthirsty to Wilbur.",zh:"嗜血的；残忍的",c:[]},
+  {w:"clever",p:"/ˈklevər/",pos:"adj.",ex:"She was clever at trapping insects.",zh:"聪明的",c:["clever at"]},
+  {w:"deceive",p:"/dɪˈsiːv/",pos:"v.",ex:"He did not mean to deceive anyone.",zh:"欺骗",c:["deceive sb into"]},
+  {w:"glisten",p:"/ˈɡlɪsn/",pos:"v.",ex:"Dew made the web glisten.",zh:"闪烁；反光",c:["glisten with dew"]},
+  {w:"struggle",p:"/ˈstrʌɡəl/",pos:"v.",ex:"An insect struggled in the web.",zh:"挣扎",c:["struggle to do"]},
+  {w:"explain",p:"/ɪkˈspleɪn/",pos:"v.",ex:"Charlotte explained her habits to Wilbur.",zh:"解释",c:["explain sth to sb"]}
+ ],
+ r:[
+  {q:"Why is Wilbur at first afraid and disgusted by Charlotte?",opts:["She is ugly","She kills insects by sucking their blood","She refuses to be his friend","She is huge"],ans:1,exp:"他目睹她吸食昆虫，觉得她残忍嗜血。"},
+  {q:"How does the author make Charlotte sympathetic despite her cruelty?",opts:["By hiding her hunting","By showing her intelligence, honesty and care for Wilbur","By making her apologize","By making her pretty"],ans:1,exp:"她坦率、聪明、有原则，并真心待 Wilbur——人格超越猎食本能。"},
+  {q:"What does the beautiful web at dawn symbolize?",opts:["Danger","That beauty and usefulness can coexist in Charlotte","Wilbur's dream","The farm's wealth"],ans:1,exp:"晨光中的美网与夜里的捕猎同属她，象征美与实用并存。"},
+  {q:"Charlotte says she eats insects because she must. What does this reveal?",opts:["She enjoys killing","She acts on nature's necessity, not malice","She lies","She is hungry all the time"],ans:1,exp:"她按天性生存，不带恶意——作者借此谈“生存的必然”。"},
+  {q:"What is the chapter's key contrast?",opts:["Day vs night","Appearance vs character","Rich vs poor","Young vs old"],ans:1,exp:"外表（嗜血蜘蛛）与内在（忠诚智慧的朋友）的反差。"}
+ ],
+ g:[
+  {en:"Charlotte was clever at trapping insects.",zh:"Charlotte 很擅长捕虫。",
+   pt:[["be clever at","固定搭配：擅长……，at 后接动名词。"],["动名词","trapping 作介词 at 的宾语。"]]},
+  {en:"The web glistened with dew in the early morning.",zh:"清晨蛛网挂着露珠闪闪发亮。",
+   pt:[["with 短语","with dew 表伴随状态。"],["时间状语","in the early morning 作时间状语。"]]},
+  {en:"I don't want to deceive you, she said.",zh:"“我不想骗你，”她说。",
+   pt:[["want to do","不定式作 want 的宾语。"],["直接引语","引语后置，句末逗号连接说话人。"]]}
+ ]},
+
+{t:"Summer Days",cn:"夏日",s:" 谷仓里日子平静美好，老羊却带来坏消息：秋天 Wilbur 会被做成熏肉。",
+ v:[
+  {w:"peaceful",p:"/ˈpiːsfəl/",pos:"adj.",ex:"Summer days were peaceful on the farm.",zh:"平静的",c:["a peaceful life"]},
+  {w:"contented",p:"/kənˈtentɪd/",pos:"adj.",ex:"Wilbur felt contented and safe.",zh:"满足的",c:["a contented pig"]},
+  {w:"migration",p:"/maɪˈɡreɪʃən/",pos:"n.",ex:"Swallows talked of migration.",zh:"迁徙",c:["seasonal migration"]},
+  {w:"fatten",p:"/ˈfætn/",pos:"v.",ex:"They were fattening Wilbur up.",zh:"养肥",c:["fatten up"]},
+  {w:"smokehouse",p:"/ˈsməʊkhaʊs/",pos:"n.",ex:"He would be killed and sent to the smokehouse.",zh:"熏制房",c:[]},
+  {w:"hams",p:"/hæmz/",pos:"n.",ex:"The farmer would turn him into hams and bacon.",zh:"火腿",c:["hams and bacon"]},
+  {w:"bacon",p:"/ˈbeɪkən/",pos:"n.",ex:"Bacon came from pigs like Wilbur.",zh:"培根；熏肉",c:[]},
+  {w:"doom",p:"/duːm/",pos:"n.",ex:"The old sheep knew Wilbur's doom.",zh:"厄运；劫数",c:["meet one's doom"]}
+ ],
+ r:[
+  {q:"Why does the author spend a chapter on peaceful summer days?",opts:["To slow the story","To make the coming bad news hit harder by contrast","To describe farm life","To introduce new characters"],ans:1,exp:"先写足幸福安稳，坏消息才显得残酷——反衬手法。"},
+  {q:"How does Wilbur react when he learns the truth?",opts:["He stays calm","He panics and screams that he won't die","He runs away","He does not believe it"],ans:1,exp:"他尖叫“我不想死”，情绪崩溃。"},
+  {q:"What is ironic about Wilbur being well fed?",opts:["Food makes him happy","The same food is fattening him for slaughter","He is not hungry","Fern feeds him too much"],ans:1,exp:"精心喂养正是为宰杀做准备——温饱与死亡同一条线。"},
+  {q:"Why does the old sheep tell Wilbur the truth?",opts:["To be cruel","Because it is the truth and he thinks Wilbur should know","To make him escape","To help Charlotte"],ans:1,exp:"老羊认为他有权知道，不带恶意，也不打算帮忙。"},
+  {q:"This chapter changes the story from ___ to ___.",opts:["comedy to tragedy","farm life to a life-or-death struggle","summer to winter","friendship to loneliness"],ans:1,exp:"故事由田园日常转为生死挣扎，成为主线。"}
+ ],
+ g:[
+  {en:"They were fattening Wilbur up for the fall.",zh:"他们正把 Wilbur 养肥，准备秋天宰杀。",
+   pt:[["fatten up","短语动词：养肥；up 表结果。"],["过去进行时","were fattening 表当时正在进行的动作。"]]},
+  {en:"He would be killed and sent to the smokehouse.",zh:"他会被杀掉送进熏制房。",
+   pt:[["过去将来时","would 表从过去看将来。"],["被动语态","be killed 与 (be) sent 并列被动。"]]},
+  {en:"I don't want to die! cried Wilbur.",zh:"“我不想死！”Wilbur 喊道。",
+   pt:[["want to do","不定式作宾语。"],["直接引语+倒装","cried Wilbur 引语后接说话人，增强戏剧性。"]]}
+ ]},
+
+{t:"Bad News",cn:"坏消息",s:" 真相击中 Wilbur，他崩溃痛哭；Charlotte 承诺会救他，并开始构思计划。",
+ v:[
+  {w:"panic",p:"/ˈpænɪk/",pos:"v.",ex:"Wilbur began to panic.",zh:"恐慌",c:["panic about"]},
+  {w:"sob",p:"/sɒb/",pos:"v.",ex:"He sobbed and cried for help.",zh:"抽泣",c:["sob bitterly"]},
+  {w:"promise",p:"/ˈprɒmɪs/",pos:"v.",ex:"Charlotte promised to save him.",zh:"承诺",c:["promise to do"]},
+  {w:"calm",p:"/kɑːm/",pos:"v.",ex:"She tried to calm him down.",zh:"使冷静",c:["calm sb down"]},
+  {w:"despair",p:"/dɪˈspeər/",pos:"n.",ex:"Wilbur was in despair.",zh:"绝望",c:["in despair"]},
+  {w:"scheme",p:"/skiːm/",pos:"n.",ex:"Charlotte began working on her scheme.",zh:"计划；方案",c:["work on a scheme"]},
+  {w:"frightened",p:"/ˈfraɪtnd/",pos:"adj.",ex:"He was frightened of dying.",zh:"害怕的",c:["be frightened of"]},
+  {w:"trust",p:"/trʌst/",pos:"v.",ex:"Wilbur learned to trust Charlotte.",zh:"信任",c:["trust in sb"]}
+ ],
+ r:[
+  {q:"What makes Wilbur's fear worse after the sheep's words?",opts:["He is hungry","No one in the barn can stop the farmer's plan","Fern is away","Charlotte refuses help"],ans:1,exp:"所有人都承认这是既定事实，无人能阻止。"},
+  {q:"Why does Charlotte not reveal her plan at once?",opts:["She has no plan","She needs time to think it through and keep Wilbur calm","She wants him to suffer","She is unsure about him"],ans:1,exp:"她需要先稳住他、再想清楚办法——体现沉稳。"},
+  {q:"What does Wilbur's trust in Charlotte show about his growth?",opts:["He is lazy","He moves from fear to reliance on friendship","He stops caring","He becomes proud"],ans:1,exp:"从恐慌到信任朋友，是他性格成长的起点。"},
+  {q:"How does the chapter keep hope alive?",opts:["Fern arrives","Charlotte promises to save him","Wilbur escapes again","The farmer changes mind"],ans:1,exp:"承诺本身成为希望，推动后文行动。"},
+  {q:"Which theme is clearest here?",opts:["Friendship as salvation","The cruelty of children","The value of food","Summer's beauty"],ans:1,exp:"友谊成为救赎，是全书最核心主题。"}
+ ],
+ g:[
+  {en:"Charlotte promised to save him.",zh:"Charlotte 承诺会救他。",
+   pt:[["promise to do","不定式作 promise 的宾语。"],["一般过去时","过去时叙述故事主线事件。"]]},
+  {en:"He was frightened of dying.",zh:"他害怕死去。",
+   pt:[["be frightened of","固定搭配：害怕……，of 后接动名词。"],["动名词","dying 作介词宾语。"]]},
+  {en:"She tried to calm him down.",zh:"她设法让他冷静下来。",
+   pt:[["try to do","设法做某事。"],["calm down","短语动词：使平静；宾语为代词时放中间。"]]}
+ ]},
+
+{t:"A Talk at Home",cn:"家里的谈话",s:" Fern 把谷仓里的对话讲给母亲听，引出大人的看法；这段插曲也调节了故事的紧张节奏。",
+ v:[
+  {w:"worry",p:"/ˈwʌri/",pos:"v.",ex:"Fern worried about Wilbur.",zh:"担忧",c:["worry about"]},
+  {w:"conversation",p:"/ˌkɒnvəˈseɪʃən/",pos:"n.",ex:"Fern told her mother about the conversation.",zh:"谈话",c:["have a conversation"]},
+  {w:"imagine",p:"/ɪˈmædʒɪn/",pos:"v.",ex:"Animals can't really talk, you imagine it.",zh:"想象",c:["imagine doing"]},
+  {w:"preposterous",p:"/prɪˈpɒstərəs/",pos:"adj.",ex:"Mrs. Arable called it preposterous.",zh:"荒谬的",c:[]},
+  {w:"magic",p:"/ˈmædʒɪk/",pos:"n.",ex:"Maybe there is magic in the barn.",zh:"魔法",c:["like magic"]},
+  {w:"ordinary",p:"/ˈɔːdnri/",pos:"adj.",ex:"It seemed an ordinary day.",zh:"普通的",c:["out of the ordinary"]},
+  {w:"advice",p:"/ədˈvaɪs/",pos:"n.",ex:"Her mother gave her advice.",zh:"建议（不可数）",c:["a piece of advice"]},
+  {w:"wonder",p:"/ˈwʌndər/",pos:"v.",ex:"Fern wondered if animals really talked.",zh:"想知道",c:["wonder if"]}
+ ],
+ r:[
+  {q:"Why does Mrs. Arable dismiss Fern's story?",opts:["She dislikes Wilbur","Adults think animals cannot really talk","She is angry","She has heard it before"],ans:1,exp:"成人以常识判断“动物不会说话”，视为想象。"},
+  {q:"What is the function of this short chapter?",opts:["To advance the plot greatly","To provide a pause and show the adult view of the barn world","To end the story","To introduce a villain"],ans:1,exp:"节奏上的缓冲，同时呈现成人世界与儿童/动物世界的隔阂。"},
+  {q:"What does Fern's reaction reveal about her character?",opts:["She is gullible","She keeps an open, imaginative mind","She is lying","She fears her mother"],ans:1,exp:"她保有想象与信任，与母亲的现实感形成对比。"},
+  {q:"How does the chapter affect the reader's view of the talking animals?",opts:["Proves they don't talk","Leaves a gentle ambiguity between magic and imagination","Makes them scary","Shows they are human"],ans:1,exp:"作者保留暧昧：是真魔法，还是孩子的想象？"},
+  {q:"Which theme connects this chapter to the rest of the book?",opts:["Childhood wonder vs adult practicality","War and peace","Poverty","School life"],ans:1,exp:"童真想象与成人实用的张力，贯穿全书。"}
+ ],
+ g:[
+  {en:"Animals can't really talk—you imagine it.",zh:"动物不会真的说话——是你想多了。",
+   pt:[["情态动词","can't 表“不可能”。"],["祈使/陈述混合","you imagine it 用一般现在时表判断。"]]},
+  {en:"Fern wondered if the animals really talked.",zh:"Fern 想知道动物是否真的会说话。",
+   pt:[["宾语从句","if 引导宾语从句，表“是否”。"],["时态一致","主句过去时，从句用 talked。"]]},
+  {en:"It seemed an ordinary day.",zh:"那似乎是个平常日子。",
+   pt:[["seem + 名词","seem 后接名词短语作表语。"],["系动词","seemed 为系动词，不用于进行时。"]]}
+ ]},
+
+{t:"Wilbur's Boast",cn:"威尔伯说大话",s:" Charlotte 想出让 Wilbur 变成“名猪”的办法，Wilbur 却总在关键时刻闯祸。",
+ v:[
+  {w:"boast",p:"/bəʊst/",pos:"v.",ex:"Wilbur boasted about his strength.",zh:"吹嘘",c:["boast about"]},
+  {w:"gullible",p:"/ˈɡʌləbl/",pos:"adj.",ex:"Wilbur was gullible and believed anything.",zh:"轻信的",c:[]},
+  {w:"plan",p:"/plæn/",pos:"n.",ex:"Charlotte's plan was risky.",zh:"计划",c:["make a plan"]},
+  {w:"famous",p:"/ˈfeɪməs/",pos:"adj.",ex:"The plan was to make Wilbur famous.",zh:"著名的",c:["be famous for"]},
+  {w:"impossible",p:"/ɪmˈpɒsəbl/",pos:"adj.",ex:"It seemed impossible at first.",zh:"不可能的",c:["almost impossible"]},
+  {w:"rope",p:"/rəʊp/",pos:"n.",ex:"He tried to chew the rope.",zh:"绳子",c:["jump rope"]},
+  {w:"smear",p:"/smɪər/",pos:"v.",ex:"He smeared the floor with mud.",zh:"涂抹",c:["smear with"]},
+  {w:"puzzled",p:"/ˈpʌzld/",pos:"adj.",ex:"Lurvy looked puzzled.",zh:"困惑的",c:["be puzzled by"]}
+ ],
+ r:[
+  {q:"What is Charlotte's actual plan to save Wilbur?",opts:["Help him escape","Write words in her web to make him seem miraculous","Fight the farmer","Hide him"],ans:1,exp:"让人类相信他是“非凡之猪”，从而舍不得杀。"},
+  {q:"Why does the author let Wilbur keep making mistakes?",opts:["To mock him","For comedy and to show his anxious, foolish nature","To delay the plot pointlessly","To show he is weak"],ans:1,exp:"喜剧效果+塑造他紧张又笨拙的性格。"},
+  {q:"Why must the words in the web be about Wilbur?",opts:["To decorate the barn","To change how humans see him","To please Fern","To frighten Lurvy"],ans:1,exp:"改变人的认知，才能改变他的命运。"},
+  {q:"What does Wilbur's gullibility suggest?",opts:["He is stupid","He desperately wants to believe he can be saved","He lies to himself","He trusts no one"],ans:1,exp:"他的轻信源于强烈的求生渴望。"},
+  {q:"Which chapter does this one set up?",opts:["The escape","An Explosion / The Miracle","Last Day","The egg sac"],ans:1,exp:"铺垫蛛网文字出现（奇迹）及其前的混乱。"}
+ ],
+ g:[
+  {en:"The plan was to make Wilbur famous.",zh:"计划是让 Wilbur 出名。",
+   pt:[["不定式作表语","to make 说明主语 plan 的内容。"],["make + 宾补","make Wilbur famous：形容词 famous 作宾语补足语。"]]},
+  {en:"Wilbur boasted about his strength.",zh:"Wilbur 吹嘘自己的力量。",
+   pt:[["boast about","固定搭配：吹嘘……。"],["介词宾语","about 后接名词 strength。"]]},
+  {en:"It seemed impossible to carry out the plan.",zh:"执行这个计划似乎不可能。",
+   pt:[["形式主语","it 作形式主语，真正主语是不定式。"],["carry out","短语动词：执行、实施。"]]}
+ ]},
+
+{t:"An Explosion",cn:"臭弹爆炸",s:" Avery 用腐蛋砸中 goose，众人手忙脚乱；Charlotte 却借机织出第一个词。",
+ v:[
+  {w:"explosion",p:"/ɪkˈspləʊʒən/",pos:"n.",ex:"There was a terrible explosion of smell.",zh:"爆炸",c:[]},
+  {w:"rotten",p:"/ˈrɒtn/",pos:"adj.",ex:"Avery threw a rotten egg.",zh:"腐烂的",c:["rotten egg"]},
+  {w:"faint",p:"/feɪnt/",pos:"v.",ex:"Wilbur fainted from the smell.",zh:"晕倒",c:["faint away"]},
+  {w:"horrible",p:"/ˈhɒrəbl/",pos:"adj.",ex:"The smell was horrible.",zh:"可怕的；难闻的",c:[]},
+  {w:"barnyard",p:"/ˈbɑːnjɑːd/",pos:"n.",ex:"The barnyard was in chaos.",zh:"谷场；畜栏院",c:[]},
+  {w:"spin",p:"/spɪn/",pos:"v.",ex:"Charlotte spun her web all night.",zh:"纺；织",c:["spin a web"]},
+  {w:"some pig",p:"/sʌm pɪɡ/",pos:"phr.",ex:"The web read SOME PIG.",zh:"了不起的猪",c:[]},
+  {w:"curiosity",p:"/ˌkjʊəriˈɒsəti/",pos:"n.",ex:"The words stirred people's curiosity.",zh:"好奇心",c:["out of curiosity"]}
+ ],
+ r:[
+  {q:"Why does the author insert a chaotic, comic episode here?",opts:["Pure slapstick","To contrast human noise with Charlotte's quiet, deliberate work","To show Avery is bad","To end the story early"],ans:1,exp:"人类喧闹混乱 vs 夏洛彻夜安静织网，反衬其伟大。"},
+  {q:"What is the real importance of SOME PIG appearing?",opts:["It decorates the barn","It begins the transformation of human opinion","It scares the goose","It makes Wilbur famous instantly worldwide"],ans:1,exp:"它启动了“认知改变”，是救猪计划的第一步。"},
+  {q:"Why does Charlotte work at night?",opts:["She is shy","To avoid being seen and to finish before morning discovery","Spiders only spin at night","She is asleep in daytime"],ans:1,exp:"她要不被发现地完成，才有“奇迹”效果。"},
+  {q:"How does the smell episode affect Wilbur's fate indirectly?",opts:["It kills him","It draws attention to the barn, helping the web be seen","It makes Fern leave","Nothing"],ans:1,exp:"混乱把人引到谷仓，为发现蛛网文字创造条件。"},
+  {q:"Which word best describes Charlotte's method?",opts:["Violent","Patient and clever","Lucky","Careless"],ans:1,exp:"耐心+聪明的策略，非暴力也非侥幸。"}
+ ],
+ g:[
+  {en:"Charlotte spun her web all night long.",zh:"Charlotte 整夜织网。",
+   pt:[["一般过去时","叙述过去完成的动作。"],["all night long","时间状语，long 加强时长。"]]},
+  {en:"The web read SOME PIG.",zh:"网上写着“了不起的猪”。",
+   pt:[["read 特殊用法","read 表“写着、内容是”，不用被动。"],["主系表隐含","名词短语作内容说明。"]]},
+  {en:"The smell was so strong that Wilbur fainted.",zh:"气味如此强烈，Wilbur 都晕倒了。",
+   pt:[["so…that","so + 形容词 + that 引导结果状语从句。"],["结果状语从句","that 后接结果。"]]}
+ ]},
+
+{t:"The Miracle",cn:"奇迹",s:" SOME PIG 震惊全镇，人们蜂拥来看；Wilbur 一夜成名，Charlotte 却提醒他别得意忘形。",
+ v:[
+  {w:"miracle",p:"/ˈmɪrəkl/",pos:"n.",ex:"The second word was called a miracle.",zh:"奇迹",c:["a small miracle"]},
+  {w:"terrific",p:"/təˈrɪfɪk/",pos:"adj.",ex:"The word TERRIFIC amazed everyone.",zh:"极好的；了不起的",c:["a terrific job"]},
+  {w:"crowd",p:"/kraʊd/",pos:"n.",ex:"A crowd gathered at the barn.",zh:"人群",c:["a crowd of"]},
+  {w:"sensation",p:"/senˈseɪʃən/",pos:"n.",ex:"Wilbur became a local sensation.",zh:"轰动；轰动一时的人",c:["create a sensation"]},
+  {w:"fame",p:"/feɪm/",pos:"n.",ex:"Fame went to Wilbur's head.",zh:"名声",c:["rise to fame"]},
+  {w:"modest",p:"/ˈmɒdɪst/",pos:"adj.",ex:"Charlotte told him to stay modest.",zh:"谦虚的",c:["be modest about"]},
+  {w:"gaze",p:"/ɡeɪz/",pos:"v.",ex:"People gazed at the web.",zh:"凝视",c:["gaze at"]},
+  {w:"sign",p:"/saɪn/",pos:"n.",ex:"They read the sign in the web.",zh:"记号；字",c:["a sign of"]}
+ ],
+ r:[
+  {q:"Why does the word in the web change people's attitude so fast?",opts:["They love spiders","They interpret it as a divine or supernatural sign","They want free pigs","They are bored"],ans:1,exp:"人们把它当作超自然的神迹，态度因而逆转。"},
+  {q:"What is the danger Charlotte warns Wilbur about?",opts:["Being killed","Letting fame make him conceited","Leaving the barn","Losing Fern"],ans:1,exp:"名声会让人自负——她提醒他保持谦逊（引出 HUMBLE）。"},
+  {q:"How is this chapter both joyful and tense?",opts:["Joy at fame, tension because the words must keep appearing","Joy because he is safe forever","Tension because Fern leaves","No tension at all"],ans:1,exp:"成名带来希望，但必须不断有词，压力持续。"},
+  {q:"What does the public's reaction satirize?",opts:["Human gullibility and hunger for wonders","The farming industry","Children's imagination","Spider biology"],ans:1,exp:"作者温和讽刺人类轻信与对奇观的狂热。"},
+  {q:"Which theme is reinforced here?",opts:["Words can change reality","Money solves problems","Strength wins","Solitude is best"],ans:1,exp:"语言/叙事能改变他人认知，从而改变现实——全书核心机关。"}
+ ],
+ g:[
+  {en:"Fame went to Wilbur's head.",zh:"名声让 Wilbur 飘飘然。",
+   pt:[["习语","go to one's head：使某人得意忘形。"],["所有格","Wilbur's head 名词所有格。"]]},
+  {en:"People came from miles around to see the pig.",zh:"人们从几英里外赶来看这头猪。",
+   pt:[["不定式表目的","to see the pig 作目的状语。"],["from miles around","固定表达：从四面八方。"]]},
+  {en:"The word TERRIFIC was seen by everyone.",zh:"TERRIFIC 这个词被所有人看到。",
+   pt:[["被动语态","was seen by 被动结构。"],["同位语","TERRIFIC 作 the word 的同位语。"]]}
+ ]},
+
+{t:"A Meeting",cn:"会议",s:" Charlotte 召开谷仓会议，收集新词灵感，讨论如何继续救 Wilbur。",
+ v:[
+  {w:"meeting",p:"/ˈmiːtɪŋ/",pos:"n.",ex:"Charlotte called a meeting.",zh:"会议",c:["call a meeting"]},
+  {w:"suggest",p:"/səˈdʒest/",pos:"v.",ex:"The goose suggested a new word.",zh:"建议",c:["suggest doing"]},
+  {w:"advertising",p:"/ˈædvətaɪzɪŋ/",pos:"n.",ex:"They discussed advertising slogans.",zh:"广告；宣传",c:["advertising slogan"]},
+  {w:"slogan",p:"/ˈsləʊɡən/",pos:"n.",ex:"The next slogan had to be short.",zh:"口号",c:["catchy slogan"]},
+  {w:"radient",p:"/ˈreɪdiənt/",pos:"adj.",ex:"Radiant was the next word tried.",zh:"光芒四射的",c:["radiant smile"]},
+  {w:"committee",p:"/kəˈmɪti/",pos:"n.",ex:"It was like a small committee.",zh:"委员会",c:["hold a committee"]},
+  {w:"proposal",p:"/prəˈpəʊzl/",pos:"n.",ex:"Each animal made a proposal.",zh:"提议",c:["make a proposal"]},
+  {w:"unanimous",p:"/juːˈnænɪməs/",pos:"adj.",ex:"The vote was unanimous.",zh:"一致同意的",c:["unanimous decision"]}
+ ],
+ r:[
+  {q:"Why does Charlotte hold a meeting instead of deciding alone?",opts:["She can't think of words","To gather ideas and keep the barn community involved","She wants to rest","She must obey the sheep"],ans:1,exp:"集思广益，也让整个谷仓共同体参与进来。"},
+  {q:"What is humorous about the meeting?",opts:["They argue about silly words like businessmen","Nobody comes","Wilbur speaks","It rains"],ans:1,exp:"动物开“广告会”，用人类商业口吻讨论词汇，形成幽默。"},
+  {q:"What does the meeting reveal about the barn community?",opts:["They hate Wilbur","They have grown to care about the plan","They want to leave","They fear Charlotte"],ans:1,exp:"大家参与出主意，说明他们也在意 Wilbur 的命运。"},
+  {q:"Why must the next word be different from SOME PIG?",opts:["The web is full","Repetition would stop being miraculous","Charlotte forgot it","Fern asked"],ans:1,exp:"重复会失效，必须不断升级新奇感。"},
+  {q:"Which real-world behavior does this chapter parody?",opts:["Advertising and public relations","Farming","Schooling","Cooking"],ans:1,exp:"戏仿广告与公关：用口号塑造形象。"}
+ ],
+ g:[
+  {en:"Charlotte called a meeting of the barn animals.",zh:"Charlotte 召集谷仓动物开会。",
+   pt:[["call a meeting","固定搭配：召集会议。"],["of 短语","of the barn animals 表所属范围。"]]},
+  {en:"The goose suggested using a short word.",zh:"鹅建议用一个短词。",
+   pt:[["suggest doing","suggest 后接动名词，不接不定式。"],["动名词","using 作 suggest 的宾语。"]]},
+  {en:"It was decided that a new word was needed.",zh:"大家决定需要一个新词。",
+   pt:[["形式主语","it 作形式主语，that 从句为真正主语。"],["被动语态","was decided 被动结构。"]]}
+ ]},
+
+{t:"Good Progress",cn:"进展顺利",s:" RADIANT 让 Zuckerman 决定带 Wilbur 去集市，但 Charlotte 担心自己无法同行。",
+ v:[
+  {w:"progress",p:"/ˈprəʊɡres/",pos:"n.",ex:"The plan was making good progress.",zh:"进展",c:["make progress"]},
+  {w:"radiant",p:"/ˈreɪdiənt/",pos:"adj.",ex:"RADIANT appeared in the web.",zh:"光芒四射的",c:[]},
+  {w:"prize",p:"/praɪz/",pos:"n.",ex:"Wilbur might win a prize at the fair.",zh:"奖品",c:["win a prize"]},
+  {w:"fair",p:"/feər/",pos:"n.",ex:"They planned to go to the fair.",zh:"集市；展览会",c:["county fair"]},
+  {w:"crate",p:"/kreɪt/",pos:"n.",ex:"Wilbur was carried in a crate.",zh:"板条箱",c:[]},
+  {w:"exhausted",p:"/ɪɡˈzɔːstɪd/",pos:"adj.",ex:"Charlotte felt exhausted after spinning.",zh:"精疲力尽的",c:["be exhausted from"]},
+  {w:"decide",p:"/dɪˈsaɪd/",pos:"v.",ex:"Zuckerman decided to enter Wilbur in the fair.",zh:"决定",c:["decide to do"]},
+  {w:"encourage",p:"/ɪnˈkʌrɪdʒ/",pos:"v.",ex:"The words encouraged the farmer.",zh:"鼓励",c:["encourage sb to do"]}
+ ],
+ r:[
+  {q:"Why is RADIANT a clever choice of word?",opts:["It is easy to spell","It suggests holiness and light, lifting Wilbur above ordinary pigs","It rhymes with pig","It is short"],ans:1,exp:"“光芒”暗含神圣感，把他与普通猪区分开。"},
+  {q:"What new problem does success create?",opts:["People stop coming","The fair trip may separate Charlotte from Wilbur","Wilbur grows too fat","The web breaks"],ans:1,exp:"成功带来集市之行，却可能造成两人分离——新危机。"},
+  {q:"Why does Charlotte feel exhausted?",opts:["She is old and the spinning costs her strength","She is ill","She did not sleep for fun","She is hungry"],ans:1,exp:"暗示她年老力衰，为结局埋线。"},
+  {q:"How does the farmer's reaction show the plan works?",opts:["He ignores it","He decides to take Wilbur to the fair and feed him better","He sells the pig","He laughs"],ans:1,exp:"他改变对待方式，准备送展——认知已改变。"},
+  {q:"What is the chapter's mood?",opts:["Pure despair","Hopeful but shadowed","Angry","Bored"],ans:1,exp:"希望上升，但夏洛的疲惫投下阴影——喜中有忧。"}
+ ],
+ g:[
+  {en:"The plan was making good progress.",zh:"计划进展顺利。",
+   pt:[["过去进行时","was making 表持续进行。"],["make progress","固定搭配：取得进展（不可数）。"]]},
+  {en:"Wilbur might win a prize at the fair.",zh:"Wilbur 可能在集市上得奖。",
+   pt:[["might 表可能","might 表较小的可能性。"],["win a prize","固定搭配：获奖。"]]},
+  {en:"Charlotte felt exhausted after spinning all night.",zh:"织了一整夜后，Charlotte 精疲力尽。",
+   pt:[["after + 动名词","after 介词后接动名词 spinning。"],["过去分词作形容词","exhausted 表“感到疲惫的”。"]]}
+ ]},
+
+{t:"Dr. Dorian",cn:"多里安医生",s:" 大人讨论蛛网文字，Dr. Dorian 提出更开放的解释，认为奇迹未必是假的。",
+ v:[
+  {w:"doctor",p:"/ˈdɒktər/",pos:"n.",ex:"Dr. Dorian listened calmly.",zh:"医生",c:[]},
+  {w:"explain",p:"/ɪkˈspleɪn/",pos:"v.",ex:"He could not explain the words.",zh:"解释",c:["explain sth to sb"]},
+  {w:"suppose",p:"/səˈpəʊz/",pos:"v.",ex:"I suppose anything is possible.",zh:"猜想；认为",c:["suppose that"]},
+  {w:"wonderful",p:"/ˈwʌndəfl/",pos:"adj.",ex:"He called it a wonderful thing.",zh:"奇妙的",c:[]},
+  {w:"prove",p:"/pruːv/",pos:"v.",ex:"Nobody could prove it was a trick.",zh:"证明",c:["prove that"]},
+  {w:"trick",p:"/trɪk/",pos:"n.",ex:"Some thought it was a trick.",zh:"把戏；诡计",c:["play a trick"]},
+  {w:"believe",p:"/bɪˈliːv/",pos:"v.",ex:"He believed animals were remarkable.",zh:"相信",c:["believe in"]},
+  {w:"remarkable",p:"/rɪˈmɑːkəbl/",pos:"adj.",ex:"Spiders are remarkable creatures.",zh:"非凡的",c:["quite remarkable"]}
+ ],
+ r:[
+  {q:"How is Dr. Dorian different from the other adults?",opts:["He is richer","He keeps an open mind about the impossible","He hates animals","He wants money"],ans:1,exp:"他不急于用常识否定，愿承认世界的奇妙。"},
+  {q:"What does this chapter add to the story?",opts:["A new villain","A rational but open voice that broadens the theme","A new pig","The ending"],ans:1,exp:"给出一个既不迷信也不武断的视角，深化主题。"},
+  {q:"Why does the author include adults debating the words?",opts:["To show the miracle's power reaches beyond the barn","To fill pages","To mock doctors","To explain spider biology"],ans:1,exp:"文字影响到人类世界，说明计划奏效，也扩大主题。"},
+  {q:"What is Dr. Dorian's implied view of children like Fern?",opts:["Foolish","Possibly closer to truth than adults","Dangerous","Boring"],ans:1,exp:"他暗示孩子的开放可能比成人“常识”更接近真相。"},
+  {q:"Which theme does this chapter support?",opts:["Openness vs closed-mindedness","Money matters","War is cruel","School is hard"],ans:1,exp:"开放心态 vs 封闭常识，是本章最清晰的主题。"}
+ ],
+ g:[
+  {en:"I suppose anything is possible.",zh:"我想什么都有可能。",
+   pt:[["宾语从句","anything is possible 作 suppose 的宾语，that 省略。"],["anything","不定代词 anything 用于肯定句表“任何事”。"]]},
+  {en:"Nobody could prove that it was a trick.",zh:"没人能证明那是个把戏。",
+   pt:[["情态动词","could 表能力（过去）。"],["宾语从句","that 引导宾语从句。"]]},
+  {en:"He believed animals to be remarkable.",zh:"他认为动物是非凡的。",
+   pt:[["believe sb/sth to be","复合宾语结构：to be + 形容词作宾补。"],["不定式","to be remarkable 作宾语补足语。"]]}
+ ]},
+
+{t:"The Crickets",cn:"蟋蟀",s:" 秋意渐浓，蟋蟀唱起季节更替的歌，提醒读者时间正在流逝。",
+ v:[
+  {w:"cricket",p:"/ˈkrɪkɪt/",pos:"n.",ex:"The crickets sang in the grass.",zh:"蟋蟀",c:[]},
+  {w:"chirp",p:"/tʃɜːp/",pos:"v.",ex:"They chirped about the coming cold.",zh:"唧唧叫",c:[]},
+  {w:"autumn",p:"/ˈɔːtəm/",pos:"n.",ex:"Autumn was near.",zh:"秋天",c:["in autumn"]},
+  {w:"chill",p:"/tʃɪl/",pos:"n.",ex:"There was a chill in the air.",zh:"寒意",c:["a chill in the air"]},
+  {w:"season",p:"/ˈsiːzn/",pos:"n.",ex:"The seasons were changing.",zh:"季节",c:["change of season"]},
+  {w:"melancholy",p:"/ˈmelənkəli/",pos:"adj.",ex:"The song sounded melancholy.",zh:"忧郁的",c:[]},
+  {w:"fade",p:"/feɪd/",pos:"v.",ex:"The summer days faded away.",zh:"消逝；褪色",c:["fade away"]},
+  {w:"remind",p:"/rɪˈmaɪnd/",pos:"v.",ex:"The song reminded them of change.",zh:"提醒",c:["remind sb of"]}
+ ],
+ r:[
+  {q:"Why does the author pause the plot for crickets singing?",opts:["To show time passing and death approaching","To add insects","To slow reading","To be poetic only"],ans:1,exp:"季节流转=生命时限，为结局的牺牲营造氛围。"},
+  {q:"What feeling does the cricket song create?",opts:["Joy","Sadness and urgency","Anger","Fear of spiders"],ans:1,exp:"忧郁（melancholy）与紧迫感，暗示夏洛时日无多。"},
+  {q:"How does this chapter connect summer to the fair?",opts:["It marks the turn from summer to autumn, before the fair trip","It describes the fair","It ends the fair","It is unrelated"],ans:1,exp:"时间由夏入秋，集市之行即将开始。"},
+  {q:"What literary role does nature play here?",opts:["Decoration","A mirror of the characters' fate","Comic relief","A villain"],ans:1,exp:"自然景物映照人物命运——典型的情景交融。"},
+  {q:"Which theme is hinted at?",opts:["Acceptance of change and mortality","Friendship ends","Farming is hard","Winter is cold"],ans:1,exp:"接受变化与必死性，是全书思想深度所在。"}
+ ],
+ g:[
+  {en:"The crickets sang of the coming cold.",zh:"蟋蟀唱着即将到来的寒冷。",
+   pt:[["sing of","固定搭配：歌唱……（内容）。"],["动名词作定语","coming 修饰 cold，表“即将到来的”。"]]},
+  {en:"There was a chill in the air.",zh:"空气中有一丝寒意。",
+   pt:[["there be 句型","表“存在”。"],["介词短语","in the air 作地点状语。"]]},
+  {en:"The song reminded them that summer was over.",zh:"这歌声提醒他们夏天结束了。",
+   pt:[["remind sb that","remind + 宾语 + that 从句。"],["时态一致","主句过去时，从句用 was。"]]}
+ ]},
+
+{t:"Off to the Fair",cn:"上集市去",s:" Wilbur 被装进箱子运往集市，Charlotte 和两只老鼠也悄悄随行。",
+ v:[
+  {w:"fair",p:"/feər/",pos:"n.",ex:"They set off for the fair.",zh:"集市",c:["go to the fair"]},
+  {w:"crate",p:"/kreɪt/",pos:"n.",ex:"Wilbur traveled in a crate.",zh:"板条箱",c:["pack in a crate"]},
+  {w:"journey",p:"/ˈdʒɜːni/",pos:"n.",ex:"The journey was bumpy.",zh:"旅程",c:["a long journey"]},
+  {w:"crowded",p:"/ˈkraʊdɪd/",pos:"adj.",ex:"The fairground was crowded.",zh:"拥挤的",c:["crowded with"]},
+  {w:"booth",p:"/buːð/",pos:"n.",ex:"They passed the food booths.",zh:"摊位",c:[]},
+  {w:"ride",p:"/raɪd/",pos:"n.",ex:"Children queued for rides.",zh:"游乐设施；乘坐",c:["go for a ride"]},
+  {w:"excitement",p:"/ɪkˈsaɪtmənt/",pos:"n.",ex:"Wilbur felt the excitement.",zh:"兴奋",c:["in excitement"]},
+  {w:"climb",p:"/klaɪm/",pos:"v.",ex:"Charlotte climbed to the top of the crate.",zh:"爬",c:["climb up"]}
+ ],
+ r:[
+  {q:"Why is Charlotte's decision to go to the fair important?",opts:["She wants a holiday","Without her the words stop, so she must go despite weakness","She wants to see rides","She follows the rats"],ans:1,exp:"计划靠她执行，虚弱也必须去——体现忠诚。"},
+  {q:"How does the fair setting change the story's scale?",opts:["It shrinks it","It moves from a private barn to a public stage","It ends it","Nothing changes"],ans:1,exp:"从私密谷仓走向公共舞台，风险与压力都放大。"},
+  {q:"What is ironic about Wilbur being carried in a crate?",opts:["He wants to travel","He is being shown off, yet this may save him","It is too small","Fern carries him"],ans:1,exp:"被展示本是“物化”，却恰恰成为获救途径。"},
+  {q:"What mood does the chapter create before the climax?",opts:["Calm","Anticipation mixed with unease","Despair","Anger"],ans:1,exp:"期待与不安并存，铺垫高潮。"},
+  {q:"Which motif appears again here?",opts:["Escape","Words and being seen","Summer heat","School"],ans:1,exp:"“被看见/被书写”的母题再次出现。"}
+ ],
+ g:[
+  {en:"Wilbur was carried to the fair in a wooden crate.",zh:"Wilbur 被装在木箱里运到集市。",
+   pt:[["被动语态","was carried 被动结构。"],["介词短语","in a wooden crate 作方式状语。"]]},
+  {en:"They set off early in the morning.",zh:"他们清早出发。",
+   pt:[["set off","短语动词：出发。"],["时间状语","early in the morning。"]]},
+  {en:"Charlotte decided to go with him, although she was weak.",zh:"尽管虚弱，Charlotte 仍决定跟他去。",
+   pt:[["although 让步","although 引导让步状语从句。"],["decide to do","不定式作宾语。"]]}
+ ]},
+
+{t:"Uncle",cn:"叔叔",s:" 集市上 Wilbur 遇见另一头猪 Uncle，出现“对手”，让危机更进一步。",
+ v:[
+  {w:"uncle",p:"/ˈʌŋkl/",pos:"n.",ex:"The older pig was called Uncle.",zh:"叔叔；伯父",c:[]},
+  {w:"rival",p:"/ˈraɪvl/",pos:"n.",ex:"Uncle was Wilbur's rival for the prize.",zh:"对手",c:["a rival for"]},
+  {w:"compete",p:"/kəmˈpiːt/",pos:"v.",ex:"Two pigs competed for the blue ribbon.",zh:"竞争",c:["compete for"]},
+  {w:"ribbon",p:"/ˈrɪbən/",pos:"n.",ex:"He hoped to win the blue ribbon.",zh:"绶带；奖带",c:["blue ribbon"]},
+  {w:"enormous",p:"/ɪˈnɔːməs/",pos:"adj.",ex:"Uncle was an enormous pig.",zh:"巨大的",c:[]},
+  {w:"judge",p:"/dʒʌdʒ/",pos:"n.",ex:"The judge examined both pigs.",zh:"裁判；评委",c:[]},
+  {w:"despair",p:"/dɪˈspeə/",pos:"v.",ex:"Wilbur despaired of winning.",zh:"绝望",c:["despair of"]},
+  {w:"encourage",p:"/ɪnˈkʌrɪdʒ/",pos:"v.",ex:"Charlotte encouraged him not to give up.",zh:"鼓励",c:["encourage sb to do"]}
+ ],
+ r:[
+  {q:"Why does the author introduce a rival pig at this point?",opts:["To add comedy","To raise the stakes before the final prize decision","To replace Wilbur","To please the judges"],ans:1,exp:"更强对手出现，胜负未卜，张力上升。"},
+  {q:"How does Wilbur's reaction show his growth?",opts:["He runs away","He feels despair but does not collapse, trusting Charlotte","He attacks Uncle","He stops eating"],ans:1,exp:"他仍会怕，但不再崩溃——他已学会依靠朋友。"},
+  {q:"What is the risk if Uncle wins the ribbon?",opts:["Wilbur goes home happily","Wilbur may still be killed","Charlotte leaves","The fair closes"],ans:1,exp:"没得奖就失去“特殊”身份，宰杀威胁仍在。"},
+  {q:"What does the chapter suggest about competition?",opts:["Winning is everything","Being valued by others can be a matter of life and death here","Competition is fair","Size is all"],ans:1,exp:"在这里，被评判不只是荣誉，而是生死。"},
+  {q:"Which earlier chapter does this echo?",opts:["The escape","Bad News (fear of death)","The crickets","Summer Days"],ans:1,exp:"呼应“坏消息”中的死亡恐惧，但这次他有支撑。"}
+ ],
+ g:[
+  {en:"Two pigs competed for the blue ribbon.",zh:"两头猪争夺蓝绶带。",
+   pt:[["compete for","固定搭配：为……而竞争。"],["一般过去时","叙述事件。"]]},
+  {en:"Wilbur despaired of winning the prize.",zh:"Wilbur 对获奖不抱希望。",
+   pt:[["despair of","固定搭配：对……绝望，of 后接动名词。"],["动名词","winning 作介词宾语。"]]},
+  {en:"He was afraid that he would lose.",zh:"他害怕自己会输。",
+   pt:[["be afraid that","that 引导宾语从句。"],["过去将来时","would lose 从过去看将来。"]]}
+ ]},
+
+{t:"The Cool of the Evening",cn:"凉爽的晚上",s:" 集市之夜，Charlotte 虚弱地织出最后一个词 HUMBLE，用尽最后的力气。",
+ v:[
+  {w:"humble",p:"/ˈhʌmbl/",pos:"adj.",ex:"HUMBLE appeared in the web.",zh:"谦逊的",c:[]},
+  {w:"weary",p:"/ˈwɪəri/",pos:"adj.",ex:"Charlotte felt weary and faint.",zh:"疲惫的",c:["weary of"]},
+  {w:"faint",p:"/feɪnt/",pos:"adj.",ex:"She grew faint from the effort.",zh:"虚弱的；昏晕的",c:["feel faint"]},
+  {w:"effort",p:"/ˈefət/",pos:"n.",ex:"The effort cost her dearly.",zh:"努力；气力",c:["make an effort"]},
+  {w:"devote",p:"/dɪˈvəʊt/",pos:"v.",ex:"She devoted her last strength to the web.",zh:"奉献",c:["devote oneself to"]},
+  {w:"glow",p:"/ɡləʊ/",pos:"v.",ex:"The web seemed to glow.",zh:"发光",c:[]},
+  {w:"crowd",p:"/kraʊd/",pos:"n.",ex:"The crowd fell silent.",zh:"人群",c:["a crowd of"]},
+  {w:"strength",p:"/streŋθ/",pos:"n.",ex:"She had little strength left.",zh:"力量",c:["lose strength"]}
+ ],
+ r:[
+  {q:"Why is HUMBLE the last word rather than another boast?",opts:["It is shorter","It shows Charlotte wants Wilbur truly safe and well-regarded, not arrogant","She ran out of ideas","The goose chose it"],ans:1,exp:"谦逊让他被真正喜爱，而非只被惊叹——她的用心更深。"},
+  {q:"What does the chapter reveal about the cost of the plan?",opts:["It is easy","It is draining Charlotte's life","It costs money","It angers the farmer"],ans:1,exp:"织词消耗她的生命，为“牺牲”主题定调。"},
+  {q:"Why does the crowd fall silent?",opts:["They are bored","The word and the scene move them deeply","It is night","They cannot read"],ans:1,exp:"寂静显示震撼与敬畏，胜过喧闹。"},
+  {q:"How does this chapter balance triumph and loss?",opts:["Only triumph","Wilbur's success grows as Charlotte fades","Only loss","Neither"],ans:1,exp:"一升一降的对照：他的荣耀，她的衰竭。"},
+  {q:"Which theme is central here?",opts:["Self-giving friendship","Pride","Farming skill","Fear of the dark"],ans:1,exp:"自我奉献的友谊，是全书最高主题。"}
+ ],
+ g:[
+  {en:"She devoted her last strength to spinning the web.",zh:"她把最后的力气都献给织网。",
+   pt:[["devote…to","固定搭配：把……献给；to 为介词。"],["动名词","spinning 作介词 to 的宾语。"]]},
+  {en:"The effort cost her dearly.",zh:"这次努力让她付出巨大代价。",
+   pt:[["cost 双宾","cost sb sth：使某人付出……。"],["dearly 副词","dearly 表“代价高地”。"]]},
+  {en:"Charlotte was too weary to speak.",zh:"Charlotte 太累以至于说不出话。",
+   pt:[["too…to","too + 形容词 + to do：太……而不能。"],["不定式","to speak 表结果。"]]}
+ ]},
+
+{t:"The Egg Sac",cn:"卵袋",s:" Charlotte 说明自己将留在集市、无法回谷仓，并交代卵袋托付给 Wilbur。",
+ v:[
+  {w:"egg sac",p:"/eɡ sæk/",pos:"n.",ex:"She had made an egg sac.",zh:"卵袋",c:[]},
+  {w:"offspring",p:"/ˈɒfsprɪŋ/",pos:"n.",ex:"Her offspring would live on.",zh:"后代（单复同形）",c:[]},
+  {w:"entrust",p:"/ɪnˈtrʌst/",pos:"v.",ex:"She entrusted the sac to Wilbur.",zh:"托付",c:["entrust sth to sb"]},
+  {w:"generations",p:"/ˌdʒenəˈreɪʃənz/",pos:"n.",ex:"Future generations would hatch.",zh:"世代",c:["future generations"]},
+  {w:"preserve",p:"/prɪˈzɜːv/",pos:"v.",ex:"Wilbur must preserve the sac.",zh:"保存；保护",c:["preserve from"]},
+  {w:"burden",p:"/ˈbɜːdn/",pos:"n.",ex:"It was a heavy responsibility, not a burden.",zh:"负担",c:["a heavy burden"]},
+  {w:"responsibility",p:"/rɪˌspɒnsəˈbɪləti/",pos:"n.",ex:"He took the responsibility seriously.",zh:"责任",c:["take responsibility"]},
+  {w:"promise",p:"/ˈprɒmɪs/",pos:"n.",ex:"Wilbur kept his promise.",zh:"承诺",c:["keep a promise"]}
+ ],
+ r:[
+  {q:"Why does Charlotte make an egg sac before dying?",opts:["To decorate","To ensure her offspring continue life","To fool the farmer","For Wilbur to eat"],ans:1,exp:"延续生命，也让她的一部分长存。"},
+  {q:"How does entrusting the sac change Wilbur's role?",opts:["He becomes a pet only","He becomes a guardian carrying on her will","He leaves the farm","He forgets her"],ans:1,exp:"从被救者变为守护者，角色完成反转与成长。"},
+  {q:"What does the chapter say about death?",opts:["Death is meaningless","Death is natural, but life continues through offspring","Death can be escaped","Death is punishment"],ans:1,exp:"死亡自然，生命借后代延续——坦然而温暖。"},
+  {q:"Why must the sac be taken back to the barn?",opts:["It is warm there","The eggs must hatch safely in spring","Fern asked","The fair is closing"],ans:1,exp:"需安全越冬、春季孵化，故必须带回谷仓。"},
+  {q:"Which theme is strongest here?",opts:["Continuity of life","Fear","Pride","Wealth"],ans:1,exp:"生命延续，是本章最核心的主题。"}
+ ],
+ g:[
+  {en:"She entrusted the egg sac to Wilbur.",zh:"她把卵袋托付给 Wilbur。",
+   pt:[["entrust sth to sb","固定搭配：把某物托付给某人。"],["双宾语结构","sth 与 to sb 构成双宾。"]]},
+  {en:"Her offspring would live on after her.",zh:"她的后代会在她之后继续活下去。",
+   pt:[["live on","短语动词：继续活着。"],["过去将来时","would 表从过去看将来。"]]},
+  {en:"Wilbur promised to take care of the sac.",zh:"Wilbur 承诺会照看卵袋。",
+   pt:[["promise to do","不定式作宾语。"],["take care of","固定搭配：照顾。"]]}
+ ]},
+
+{t:"The Hour of Triumph",cn:"胜利时刻",s:" Wilbur 赢得特别奖，但他深知真正的功劳属于 Charlotte。",
+ v:[
+  {w:"triumph",p:"/ˈtraɪʌmf/",pos:"n.",ex:"It was the hour of triumph.",zh:"胜利；凯旋",c:[]},
+  {w:"prize",p:"/praɪz/",pos:"n.",ex:"He won a special prize.",zh:"奖项",c:["win a prize"]},
+  {w:"medal",p:"/ˈmedl/",pos:"n.",ex:"A medal was hung round his neck.",zh:"奖章",c:["win a medal"]},
+  {w:"cheer",p:"/tʃɪər/",pos:"v.",ex:"The crowd cheered loudly.",zh:"欢呼",c:["cheer for"]},
+  {w:"proud",p:"/praʊd/",pos:"adj.",ex:"Zuckerman felt proud.",zh:"骄傲的",c:["be proud of"]},
+  {w:"credit",p:"/ˈkredɪt/",pos:"n.",ex:"The credit belonged to Charlotte.",zh:"功劳；荣誉",c:["give credit to"]},
+  {w:"special",p:"/ˈspeʃəl/",pos:"adj.",ex:"It was a special award.",zh:"特别的",c:[]},
+  {w:"modest",p:"/ˈmɒdɪst/",pos:"adj.",ex:"Wilbur stayed modest in victory.",zh:"谦逊的",c:[]}
+ ],
+ r:[
+  {q:"Why is Wilbur's victory called 'triumph' yet felt as bitter-sweet?",opts:["He loses the prize","He wins but Charlotte is dying","Nobody watches","Fern is absent"],ans:1,exp:"胜利与失去同时发生，故苦乐参半。"},
+  {q:"Why does Wilbur insist the credit belongs to Charlotte?",opts:["He is humble","He knows the words—not his own merit—saved him","He fears the judges","He wants to leave"],ans:1,exp:"他明白是她的文字而非自己本身改变命运——真诚的认知。"},
+  {q:"What does the medal symbolize?",opts:["Human recognition, but not the real source of his salvation","Wealth","Friendship","Death"],ans:1,exp:"人类的承认是外在的；真正的拯救来自夏洛。"},
+  {q:"How does the chapter resolve the death threat?",opts:["The farmer forgets","Wilbur is now too valuable to slaughter","Charlotte kills the farmer","Fern hides him"],ans:1,exp:"名猪身份让他安全——计划成功。"},
+  {q:"Which theme is confirmed here?",opts:["True worth comes from friendship, not awards","Winning is everything","Pigs are clever","Fairs are fun"],ans:1,exp:"奖项是外壳，友谊才是内核。"}
+ ],
+ g:[
+  {en:"The credit belongs to Charlotte.",zh:"功劳属于 Charlotte。",
+   pt:[["belong to","固定搭配：属于；不用于进行时。"],["一般现在时","用于陈述客观事实。"]]},
+  {en:"A medal was hung round his neck.",zh:"一枚奖章挂在他脖子上。",
+   pt:[["被动语态","was hung 被动结构（hang 过去分词 hung）。"],["介词","round = around，表“围绕”。"]]},
+  {en:"He was so happy that he could hardly speak.",zh:"他高兴得几乎说不出话。",
+   pt:[["so…that","结果状语从句。"],["hardly 副词","hardly 表“几乎不”，含否定意义。"]]}
+ ]},
+
+{t:"Last Day",cn:"最后一天",s:" Charlotte 在集市独自死去；Wilbur 带卵袋回到谷仓，守护着朋友的遗愿。",
+ v:[
+  {w:"last",p:"/lɑːst/",pos:"adj.",ex:"It was Charlotte's last day.",zh:"最后的",c:["the last day"]},
+  {w:"lonely",p:"/ˈləʊnli/",pos:"adj.",ex:"She died alone and lonely.",zh:"孤独的",c:[]},
+  {w:"peacefully",p:"/ˈpiːsfəli/",pos:"adv.",ex:"She died peacefully.",zh:"平静地",c:[]},
+  {w:"grief",p:"/ɡriːf/",pos:"n.",ex:"Wilbur was filled with grief.",zh:"悲痛",c:["in grief"]},
+  {w:"devotion",p:"/dɪˈvəʊʃən/",pos:"n.",ex:"Her devotion never failed.",zh:"忠诚；奉献",c:["devotion to"]},
+  {w:"guard",p:"/ɡɑːd/",pos:"v.",ex:"He guarded the egg sac all winter.",zh:"守护",c:["guard against"]},
+  {w:"faithful",p:"/ˈfeɪθfl/",pos:"adj.",ex:"Wilbur remained faithful.",zh:"忠实的",c:["faithful to"]},
+  {w:"deserted",p:"/dɪˈzɜːtɪd/",pos:"adj.",ex:"The fairground was deserted.",zh:"空无一人的",c:[]}
+ ],
+ r:[
+  {q:"Why does Charlotte die alone at the fair?",opts:["To be cruel","To show the real, unsentimental cost of her devotion","Because Wilbur forgot her","By accident"],ans:1,exp:"作者不美化死亡：她的奉献是真实的牺牲。"},
+  {q:"How does Wilbur honor Charlotte after her death?",opts:["He forgets her","He guards the egg sac and keeps her memory","He leaves the barn","He stops eating"],ans:1,exp:"守护卵袋、铭记朋友——以行动完成忠诚。"},
+  {q:"What makes this chapter moving rather than merely sad?",opts:["The fair is pretty","Love and purpose outlast death","The cage is warm","Wilbur wins again"],ans:1,exp:"爱与意义超越死亡，悲伤中有温暖与希望。"},
+  {q:"Which contrast is strongest in this chapter?",opts:["Day and night","The empty fairground vs the living egg sac","Rich and poor","Summer and winter"],ans:1,exp:"空的集市场 vs 有生命的卵袋：死与生并置。"},
+  {q:"What has Wilbur gained through the whole story?",opts:["Money","Friendship, meaning and a future to protect","Freedom to roam","Fame alone"],ans:1,exp:"他得到的是情谊、意义与要守护的未来。"}
+ ],
+ g:[
+  {en:"She died peacefully, alone, at the fair.",zh:"她在集市上平静地、孤独地死去。",
+   pt:[["副词并列","peacefully, alone 多个状语并列，节奏凝重。"],["地点状语","at the fair 置句末。"]]},
+  {en:"Wilbur was filled with grief.",zh:"Wilbur 满怀悲痛。",
+   pt:[["be filled with","固定搭配：充满……。"],["被动含义","filled 过去分词作形容词。"]]},
+  {en:"He guarded the egg sac until spring came.",zh:"他守护卵袋直到春天来临。",
+   pt:[["until 从句","until 引导时间状语从句。"],["时态一致","主句过去时，从句 came。"]]}
+ ]},
+
+{t:"A Warm Wind",cn:"温暖的风",s:" 春天卵袋孵化，三只小蜘蛛留下与 Wilbur 相伴，生命与友谊延续下去。",
+ v:[
+  {w:"warm",p:"/wɔːm/",pos:"adj.",ex:"A warm wind blew in spring.",zh:"温暖的",c:["warm wind"]},
+  {w:"hatch",p:"/hætʃ/",pos:"v.",ex:"The eggs hatched at last.",zh:"孵化",c:["hatch out"]},
+  {w:"tiny",p:"/ˈtaɪni/",pos:"adj.",ex:"Tiny spiders came out.",zh:"极小的",c:[]},
+  {w:"balloon",p:"/bəˈluːn/",pos:"v.",ex:"Some ballooned away on the wind.",zh:"乘气球飘飞",c:["balloon away"]},
+  {w:"remain",p:"/rɪˈmeɪn/",pos:"v.",ex:"Three spiders remained with Wilbur.",zh:"留下；仍是",c:["remain with"]},
+  {w:"cycle",p:"/ˈsaɪkl/",pos:"n.",ex:"The cycle of life went on.",zh:"循环；周期",c:["life cycle"]},
+  {w:"memory",p:"/ˈmeməri/",pos:"n.",ex:"He kept Charlotte's memory alive.",zh:"记忆；纪念",c:["in memory of"]},
+  {w:"happy",p:"/ˈhæpi/",pos:"adj.",ex:"It was a happy ending, though sad.",zh:"幸福的",c:[]}
+ ],
+ r:[
+  {q:"Why do only three spiders stay while others balloon away?",opts:["The others died","To give a bittersweet, realistic continuity rather than a full replacement of Charlotte","Wilbur chose three","Only three hatched"],ans:1,exp:"既延续生命，又不“替代”夏洛——分寸感极佳。"},
+  {q:"How does the ending answer the book's opening?",opts:["It repeats the killing theme","It begins with saving a life and ends with new lives","It ignores the beginning","It reverses Fern's role"],ans:1,exp:"开头救一命，结尾迎新生——结构圆满。"},
+  {q:"Is the ending happy or sad?",opts:["Purely happy","Bittersweet: loss and renewal together","Purely sad","Confusing"],ans:1,exp:"苦乐参半（bittersweet）是全书基调。"},
+  {q:"What does the warm wind symbolize?",opts:["Danger","Renewal, comfort and the turning of the seasons","Cold winter","The fair"],ans:1,exp:"暖风象征新生与安慰，呼应书名末章的温柔。"},
+  {q:"What lasting lesson does Wilbur (and the reader) carry?",opts:["Avoid spiders","Friendship gives life meaning beyond death","Fame matters most","Pigs should escape"],ans:1,exp:"友谊让生命超越死亡——主题的最终落点。"}
+ ],
+ g:[
+  {en:"The eggs hatched at last.",zh:"卵终于孵化了。",
+   pt:[["at last","固定短语：终于。"],["一般过去时","叙述完成的动作。"]]},
+  {en:"Some ballooned away on the wind, but three remained.",zh:"一些随风飘走，但有三只留了下来。",
+   pt:[["but 并列","转折并列句。"],["balloon away","短语动词：随风飘散。"]]},
+  {en:"Wilbur was happy, though a little sad.",zh:"Wilbur 很高兴，虽也有些悲伤。",
+   pt:[["though 让步","though 引导让步状语，可置句末。"],["a little 修饰形容词","a little + 形容词，表程度。"]]}
+ ]}
+];
+
+/* ===== 章节列表 ===== */
+function renderChapList(){
+  const done=JSON.parse(localStorage.getItem('cw_chap')||'{}');
+  const box=document.getElementById('chapList');box.innerHTML='';
+  chaps.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='chap';
+    d.innerHTML=`<div class="num">${i+1}</div>
+      <div class="info"><b>Ch.${i+1} ${c.t}</b><div>${stages[i]} · ${c.s.slice(0,22)}…</div></div>
+      <div class="done">${done[i]?'✅':'⭕'}</div>`;
+    d.onclick=()=>openChap(i);box.appendChild(d);
+  });
+}
+let curChap=0;
+function openChap(i){
+  curChap=i;const c=chaps[i];
+  document.getElementById('dTitle').textContent=`Ch.${i+1} ${c.t}`;
+  document.getElementById('dSummary').textContent=c.s;
+  document.getElementById('dStage').textContent=stages[i];
+  renderVocab(i);renderRead(i);renderGram(i);
+  document.querySelectorAll('.subtab').forEach(t=>t.classList.toggle('on',t.dataset.s==='v'));
+  document.getElementById('dv').style.display='block';
+  document.getElementById('dr').style.display='none';
+  document.getElementById('dg').style.display='none';
+  go('detail');
+}
+document.getElementById('backChap').onclick=()=>{renderChapList();go('chapters');};
+document.querySelectorAll('.subtab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('on',x===t));
+  document.getElementById('dv').style.display=t.dataset.s==='v'?'block':'none';
+  document.getElementById('dr').style.display=t.dataset.s==='r'?'block':'none';
+  document.getElementById('dg').style.display=t.dataset.s==='g'?'block':'none';
+});
+
+/* ===== 单词 ===== */
+function renderVocab(i){
+  const c=chaps[i];const box=document.getElementById('dv');box.innerHTML='';
+  const card=document.createElement('div');card.className='card';
+  let html=`<h3>📖 认识单词（点🔊播读）</h3>
+    <div class="row"><button class="btn sm" id="spkAll">🔊 连续朗读本组</button>
+    <button class="btn sec sm" id="spkStop">⏹ 停止</button></div>`;
+  const saved=JSON.parse(localStorage.getItem('cw_v')||'{}');
+  c.v.forEach((w,j)=>{
+    html+=`<div style="margin:10px 0;padding-bottom:8px;border-bottom:1px dashed #f1e2c5">
+      <div><span class="word">${w.w}</span><span class="phon">${w.p}</span><span class="pos">${w.pos}</span>
+        <span class="spk" data-say="${w.w}">🔊</span></div>
+      <div class="ex">${w.ex} <span class="spk" data-say="${w.ex}">🔊</span><br><span class="muted">${w.zh}</span></div>
+      ${w.c.length?w.c.map(x=>`<span class="colloc">${x} <span class="spk" data-say="${x}">🔊</span></span>`).join(''):''}
+      <div class="row" style="margin-top:5px">
+        <button class="btn sec sm" data-lv="1" data-j="${j}">模糊</button>
+        <button class="btn sec sm" data-lv="2" data-j="${j}">生词</button>
+        <button class="btn ok sm" data-lv="3" data-j="${j}">认识</button>
+        <span class="tag" id="lv${j}">${['未评','模糊','生词','认识'][saved[c.t+w.w]||0]}</span>
+      </div></div>`;
+  });
+  card.innerHTML=html;box.appendChild(card);bindSpk(card);
+  card.querySelectorAll('button[data-lv]').forEach(b=>b.onclick=()=>{
+    const w=c.v[b.dataset.j].w;const v=+b.dataset.lv;
+    const all=JSON.parse(localStorage.getItem('cw_v')||'{}');all[c.t+w]=v;
+    localStorage.setItem('cw_v',JSON.stringify(all));
+    card.querySelector('#lv'+b.dataset.j).textContent=['未评','模糊','生词','认识'][v];
+  });
+  let timer=null;
+  card.querySelector('#spkAll').onclick=()=>{speechSynthesis.cancel();let k=0;
+    const next=()=>{if(k>=c.v.length)return;say(c.v[k].w+'. '+c.v[k].ex);k++;timer=setTimeout(next,2600);};next();};
+  card.querySelector('#spkStop').onclick=()=>{speechSynthesis.cancel();if(timer)clearTimeout(timer);};
+}
+
+/* ===== 阅读理解检测（选择题，可判分） ===== */
+function renderRead(i){
+  const c=chaps[i];const box=document.getElementById('dr');box.innerHTML='';
+  const keyR='cw_r_'+i;const saved=JSON.parse(localStorage.getItem(keyR)||'{}');
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<h3>📝 阅读理解检测 <span class="scorebadge" id="rscore">${saved.score?saved.score+'/'+c.r.length:'未评分'}</span></h3>
+    <p class="muted">本章5题，选完点“提交评分”，答对得 ⭐。</p>`;
+  c.r.forEach((q,j)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<div class="stem">Q${j+1}: ${q.q}</div>`+
+      q.opts.map((o,k)=>`<div class="opt" data-q="${j}" data-o="${k}">${o}</div>`).join('')+
+      `<div class="muted" id="rexp${j}" style="display:none;margin-top:5px">💡 ${q.exp}</div>`;
+    card.appendChild(d);
+  });
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML=`<button class="btn ok sm" id="rSubmit">提交评分</button>
+    <button class="btn sec sm" id="rReset">重做</button>`;
+  card.appendChild(row);box.appendChild(card);bindSpk(card);
+  card.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    if(card.dataset.locked)return;const q=+o.dataset.q;
+    card.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.classList.remove('sel'));
+    o.classList.add('sel');
+  });
+  card.querySelector('#rSubmit').onclick=()=>{
+    let score=0;
+    c.r.forEach((q,j)=>{
+      const sel=card.querySelector(`.opt[data-q="${j}"].sel`);
+      card.querySelectorAll(`.opt[data-q="${j}"]`).forEach(o=>{
+        const k=+o.dataset.o;o.classList.remove('right','wrong');
+        if(k===q.ans)o.classList.add('right');
+        else if(sel&&k===+sel.dataset.o)o.classList.add('wrong');
+      });
+      if(sel&&+sel.dataset.o===q.ans)score++;
+      card.querySelector('#rexp'+j).style.display='block';
+    });
+    card.dataset.locked=1;
+    card.querySelector('#rscore').textContent=score+'/'+c.r.length;
+    localStorage.setItem(keyR,JSON.stringify({score,done:1}));
+  };
+  card.querySelector('#rReset').onclick=()=>{
+    card.dataset.locked='';
+    card.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel','right','wrong'));
+    card.querySelectorAll('[id^=rexp]').forEach(e=>e.style.display='none');
+    card.querySelector('#rscore').textContent='未评分';localStorage.removeItem(keyR);
+  };
+  const done=document.createElement('div');done.className='card';
+  done.innerHTML=`<button class="btn ok" id="markDone">✅ 标记本章读完</button>
+    <span class="muted" id="doneTip">${JSON.parse(localStorage.getItem('cw_chap')||'{}')[i]?'已读完':'未读'}</span>`;
+  box.appendChild(done);
+  done.querySelector('#markDone').onclick=()=>{
+    const all=JSON.parse(localStorage.getItem('cw_chap')||'{}');all[i]=1;
+    localStorage.setItem('cw_chap',JSON.stringify(all));
+    done.querySelector('#doneTip').textContent='已读完 ✅';renderChapList();renderCheck();
+  };
+}
+
+/* ===== 重点句子语法分析 ===== */
+function renderGram(i){
+  const c=chaps[i];const box=document.getElementById('dg');box.innerHTML='';
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML='<h3>📐 重点句子语法分析</h3><p class="muted">本章3个重点句，逐句拆解结构，可点 🔊 跟读。</p>';
+  c.g.forEach((g,j)=>{
+    const d=document.createElement('div');d.className='sent';
+    d.innerHTML=`<div class="en">${g.en} <span class="spk" data-say="${g.en}">🔊</span></div>
+      <div class="zh">${g.zh}</div>
+      ${g.pt.map(p=>`<div class="pt"><b>${p[0]}：</b>${p[1]}</div>`).join('')}`;
+    card.appendChild(d);
+  });
+  box.appendChild(card);bindSpk(card);
+}
+
+
+/* ===== 游戏化：闯关游戏 ===== */
+const G={
+ wordPool(){const a=[];chaps.forEach((c,ci)=>c.v.forEach(v=>a.push({w:v.w,zh:v.zh,ex:v.ex,ci:ci,say:v.w})));return a;},
+ sentPool(){const a=[];chaps.forEach((c,ci)=>c.g.forEach(x=>a.push({en:x.en,zh:x.zh,ci:ci})));return a;},
+ shuffle(a){a=a.slice();for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;},
+ sample(a,n){return this.shuffle(a).slice(0,n);},
+ cur:null
+};
+function gameHub(){
+  const box=document.getElementById('gameHub');box.style.display='block';
+  document.getElementById('gamePlay').style.display='none';
+  const G4=[['match','🧩','单词配对','中英连线，练词义','🕸️'],['listen','👂','听音辨词','听发音选单词','🐷'],
+            ['spell','⌨️','蛛网拼词','看释义拼单词','🕷️'],['order','🔗','句子排序','把重点句排对顺序','🌾']];
+  box.innerHTML='<div class="card"><h3>🎮 闯关游戏 <span class="tag" id="gpBadge2"></span></h3>'+
+   '<p class="muted">每关 5 轮，全对额外奖励。闯关得 ⭐，⭐ 决定你的等级。</p>'+
+   '<div class="row" style="gap:8px">'+G4.map(g=>
+     '<div class="gcard" onclick="startGame(\''+g[0]+'\')"><div style="font-size:26px">'+g[4]+'</div>'+
+     '<b style="font-size:13px">'+g[2]+'</b><div class="muted" style="font-size:11px">'+g[3]+'</div>'+
+     '<div class="muted" style="font-size:11px;color:#fb8500">'+gameBest(g[0])+'</div></div>').join('')+
+   '</div></div>'+
+   '<div class="card"><h3>🏅 徽章墙</h3><div class="row" id="badgeWall"></div></div>';
+  GP.paint();const w=document.getElementById('gpBadge2');if(w)w.textContent=GP.s.badges?Object.keys(GP.s.badges).length+'/'+BADGES.length:'';
+  document.getElementById('badgeWall').innerHTML=BADGES.map(b=>{
+    const got=GP.s.badges&&GP.s.badges[b[0]];
+    return '<div title="'+b[2]+'" style="font-size:23px;opacity:'+(got?1:.25)+'">'+b[1]+'</div>';}).join('');
+}
+function gameBest(k){const v=+localStorage.getItem('cw_g_'+k)||0;return v?('最好 '+v+'/5'):'未通关';}
+function startGame(k){
+  document.getElementById('gameHub').style.display='none';
+  const P=document.getElementById('gamePlay');P.style.display='block';P.innerHTML='';
+  G.cur={k:k,i:0,score:0,wrong:0,hint:0};
+  if(k==='match')roundMatch();else if(k==='listen')roundListen();
+  else if(k==='spell')roundSpell();else roundOrder();
+}
+function gameOver(){
+  const c=G.cur;const best=Math.max(+localStorage.getItem('cw_g_'+c.k)||0,c.score);
+  localStorage.setItem('cw_g_'+c.k,best);
+  let rw=c.score*2;if(c.score===5)rw+=10;if(c.wrong===0)rw+=5;
+  GP.add(rw,'闯关');GP.badge(c.k);if(c.score===5)GP.badge('quiz_perfect');if(c.hint===0)GP.badge('noHint');
+  confetti();beep(c.score>=4?1200:440);
+  document.getElementById('gamePlay').innerHTML=
+   '<div class="card" style="text-align:center"><div style="font-size:44px">'+(c.score>=4?'🏆':c.score>=3?'👍':'💪')+'</div>'+
+   '<h3>本关得分 '+c.score+' / 5</h3><p class="muted">最好成绩 '+best+' ｜ 获得 '+rw+' ⭐</p>'+
+   '<div class="row" style="justify-content:center"><button class="btn" onclick="startGame(\''+c.k+'\')">再玩一次</button>'+
+   '<button class="btn sec" onclick="gameHub()">返回游戏厅</button></div></div>';
+}
+function bar(){const c=G.cur;return '<div class="meter"><i style="width:'+(c.i/5*100)+'%"></i></div>'+
+  '<p class="muted">第 '+(c.i+1)+' / 5 轮 ｜ ✅'+c.score+' ❌'+c.wrong+'</p>';}
+function nextRound(){G.cur.i++;if(G.cur.i>=5)gameOver();
+  else{const k=G.cur.k;if(k==='match')roundMatch();else if(k==='listen')roundListen();else if(k==='spell')roundSpell();else roundOrder();}}
+
+/* 游戏1：中英配对 */
+function roundMatch(){
+  const P=document.getElementById('gamePlay');const c=G.cur;
+  const qs=G.sample(G.wordPool(),4);const target=qs[0];
+  const zhs=G.shuffle(qs.map(x=>x.zh));
+  c.pairs={};c.target=target;c.picked=[];
+  P.innerHTML='<div class="card"><div class="row"><button class="btn sec sm" onclick="gameHub()">← 游戏厅</button>'+
+   '<span class="tag">🧩 单词配对</span></div>'+bar()+
+   '<h3>选出这个单词的中文：</h3><div style="font-size:24px;font-weight:700">'+target.w+
+   ' <span class="spk">🔊</span></div><p class="muted">'+target.ex+'</p>'+
+   '<div style="height:8px"></div>'+zhs.map(z=>'<div class="opt" data-z="'+z.replace(/"/g,'')+'">'+z+'</div>').join('')+
+   '<div id="fb"></div></div>';
+  P.querySelector('.spk').onclick=()=>say(target.w);
+  say(target.w);
+  P.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    if(c.lock)return;c.lock=1;haptic();
+    const ok=o.dataset.z===target.zh;
+    o.classList.add(ok?'right':'wrong');
+    if(ok){c.score++;o.textContent='✅ '+o.textContent;beep(880);GP.add(2);}
+    else{c.wrong++;beep(300);const r=[...P.querySelectorAll('.opt')].find(x=>x.dataset.z===target.zh);
+      if(r)r.classList.add('right');}
+    document.getElementById('fb').innerHTML='<p class="muted">'+target.w+' = '+target.zh+'　例句：'+target.ex+'</p>'+
+      '<button class="btn sm" id="nx">下一轮 →</button>';
+    document.getElementById('nx').onclick=()=>{c.lock=0;nextRound();};
+  });
+}
+/* 游戏2：听音辨词 */
+function roundListen(){
+  const P=document.getElementById('gamePlay');const c=G.cur;
+  const qs=G.sample(G.wordPool(),4);const t=qs[0];
+  P.innerHTML='<div class="card"><div class="row"><button class="btn sec sm" onclick="gameHub()">← 游戏厅</button>'+
+   '<span class="tag">👂 听音辨词</span></div>'+bar()+
+   '<h3>听发音，点出正确的单词</h3>'+
+   '<button class="btn" id="play" style="font-size:16px;padding:12px 18px">🔊 再听一次</button>'+
+   '<div style="height:8px"></div>'+G.shuffle(qs.map(x=>x.w)).map(w=>'<div class="opt" data-w="'+w+'">'+w+'</div>').join('')+
+   '<div id="fb"></div></div>';
+  const play=()=>say(t.w,{rate:.75});P.querySelector('#play').onclick=play;setTimeout(play,400);
+  P.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    if(c.lock)return;c.lock=1;haptic();const ok=o.dataset.w===t.w;o.classList.add(ok?'right':'wrong');
+    if(ok){c.score++;beep(880);GP.add(2);}else{c.wrong++;beep(300);
+      const r=[...P.querySelectorAll('.opt')].find(x=>x.dataset.w===t.w);if(r)r.classList.add('right');}
+    document.getElementById('fb').innerHTML='<p class="muted">'+t.w+' '+t.zh+'　'+t.ex+'</p>'+
+      '<button class="btn sm" id="nx">下一轮 →</button>';
+    document.getElementById('nx').onclick=()=>{c.lock=0;nextRound();};
+  });
+}
+/* 游戏3：蛛网拼词 */
+function roundSpell(){
+  const P=document.getElementById('gamePlay');const c=G.cur;
+  const qs=G.sample(G.wordPool(),5);const t=qs[0];
+  const letters=G.shuffle((t.w+G.sample(G.wordPool(),3).map(x=>x.w).join('').slice(0,3)).split(''));
+  c.pos=0;c.typed='';
+  P.innerHTML='<div class="card"><div class="row"><button class="btn sec sm" onclick="gameHub()">← 游戏厅</button>'+
+   '<span class="tag">⌨️ 蛛网拼词</span></div>'+bar()+
+   '<h3>看释义，把单词拼出来</h3><p style="font-size:15px"><b>'+t.zh+'</b> <span class="muted">('+t.w.length+' 个字母)</span></p>'+
+   '<p class="muted">'+t.ex+'</p>'+
+   '<div id="slots" style="display:flex;gap:5px;flex-wrap:wrap;margin:10px 0"></div>'+
+   '<div id="keys" style="display:flex;gap:6px;flex-wrap:wrap"></div>'+
+   '<div class="row" style="margin-top:8px"><button class="btn sm sec" id="del">⌫ 删除</button>'+
+   '<button class="btn sm sec" id="hint">💡 提示(-2⭐)</button>'+
+   '<button class="btn sm" id="ok">✅ 确定</button>'+
+   '<button class="btn sm sec" id="sayw">🔊 听一听</button></div><div id="fb"></div></div>';
+  const slots=P.querySelector('#slots'),keys=P.querySelector('#keys');
+  slots.innerHTML='<span class="slot" data-i="0"></span>'.repeat(t.w.length).split('').map((_,i)=>'<span class="slot" data-i="'+i+'"> </span>').join('');
+  keys.innerHTML=letters.map((L,i)=>'<span class="key" data-i="'+i+'">'+L+'</span>').join('');
+  const paint=()=>{[...slots.children].forEach((s,i)=>s.textContent=c.typed[i]||'');
+    [...keys.children].forEach(k=>k.style.visibility=c.used&&c.used.includes(+k.dataset.i)?'hidden':'visible');};
+  c.used=[];paint();
+  keys.querySelectorAll('.key').forEach(k=>k.onclick=()=>{
+    if(c.lock)return;haptic();c.used.push(+k.dataset.i);c.typed+=k.dataset.l||k.textContent;paint();});
+  P.querySelector('#del').onclick=()=>{if(c.lock)return;c.typed=c.typed.slice(0,-1);c.used=c.used.slice(0,-1);paint();};
+  P.querySelector('#sayw').onclick=()=>say(t.w);
+  P.querySelector('#hint').onclick=()=>{if(c.lock)return;c.hint++;GP.init();GP.s.star=Math.max(0,GP.s.star-2);GP.save();
+    toast('💡 首字母：'+t.w[0]+'（已扣2⭐）');};
+  const done=ok=>{
+    c.lock=1;
+    if(ok){c.score++;beep(880);GP.add(3,'拼对');confetti();}
+    else{c.wrong++;beep(300);beep(300);}
+    [...slots.children].forEach(s=>s.classList.add(ok?'right':'wrong'));
+    document.getElementById('fb').innerHTML='<p>'+(ok?'✅ 拼对啦！':'❌ 正确拼写：<b>'+t.w+'</b>')+'</p>'+
+      '<button class="btn sm" id="nx">下一轮 →</button>';
+    document.getElementById('nx').onclick=()=>{nextRound();};
+  };
+  P.querySelector('#ok').onclick=()=>{if(c.typed.length===t.w.length)done(c.typed.toLowerCase()===t.w.toLowerCase());
+    else toast('还差几个字母');};
+}
+/* 游戏4：句子排序 */
+function roundOrder(){
+  const P=document.getElementById('gamePlay');const c=G.cur;
+  const qs=G.sample(G.sentPool(),5);const t=qs[0];
+  const words=t.en.replace(/([.,!?])/g,' $1').trim().split(/\s+/);
+  c.pick=[];
+  P.innerHTML='<div class="card"><div class="row"><button class="btn sec sm" onclick="gameHub()">← 游戏厅</button>'+
+   '<span class="tag">🔗 句子排序</span></div>'+bar()+
+   '<h3>把单词点成正确的句子</h3><p class="muted">提示：'+t.zh+'</p>'+
+   '<div id="line" style="min-height:46px;border:1px dashed #f4a900;border-radius:9px;padding:8px;margin:8px 0;font-size:13px"></div>'+
+   '<div id="pool" style="display:flex;gap:6px;flex-wrap:wrap"></div>'+
+   '<div class="row" style="margin-top:8px"><button class="btn sm sec" id="clr">清空重排</button>'+
+   '<button class="btn sm" id="ok">✅ 确定</button><button class="btn sm sec" id="sayit">🔊 听句子</button></div>'+
+   '<div id="fb"></div></div>';
+  const pool=P.querySelector('#pool');
+  const order=words.map((_,i)=>i);G.shuffle(order);
+  pool.innerHTML=order.map(i=>'<span class="key" data-i="'+i+'">'+words[i]+'</span>').join('');
+  const paint=()=>{P.querySelector('#line').innerHTML=c.pick.length?c.pick.map(i=>'<span class="key on" data-i="'+i+'">'+words[i]+'</span>').join(' '):'<span class="muted">点下面的单词…</span>';
+    pool.querySelectorAll('.key').forEach(k=>k.style.visibility=c.pick.includes(+k.dataset.i)?'hidden':'visible');};
+  paint();
+  pool.querySelectorAll('.key').forEach(k=>k.onclick=()=>{if(c.lock)return;haptic();c.pick.push(+k.dataset.i);paint();});
+  P.querySelector('#line').onclick=e=>{const s=e.target.closest('.on');if(!s||c.lock)return;
+    c.pick=c.pick.filter(x=>x!==+s.dataset.i);paint();};
+  P.querySelector('#clr').onclick=()=>{if(!c.lock){c.pick=[];paint();}};
+  P.querySelector('#sayit').onclick=()=>say(t.en);
+  P.querySelector('#ok').onclick=()=>{
+    if(!c.pick.length){toast('先排句子');return;}
+    c.lock=1;const got=c.pick.map(i=>words[i]).join(' ').replace(/\s+([.,!?])/g,'$1');
+    const ok=got.toLowerCase()===t.en.toLowerCase();
+    if(ok){c.score++;beep(880);GP.add(3,'排对');confetti();}else{c.wrong++;beep(300);}
+    document.getElementById('fb').innerHTML='<p>'+(ok?'✅ 完全正确！':'❌ 原句：<b>'+t.en+'</b>')+'</p>'+
+      '<p class="muted">'+t.zh+'</p><button class="btn sm" id="nx">下一轮 →</button>';
+    document.getElementById('nx').onclick=()=>nextRound();};
+}
+
+/* ===== QUIZ ===== */
+const quiz=[
+ {stem:"1. 'Wilbur was a runt.' runt 最可能指：",opts:["最大的猪","最小最弱的猪","一种蜘蛛","农具"],ans:1,exp:"runt=同窝最弱小"},
+ {stem:"2. Charlotte 织在网上的词像____，改变了人们对 Wilbur 的看法。",opts:["警告","广告","诗歌","地图"],ans:1,exp:"像广告，重塑形象"},
+ {stem:"3. Although Charlotte was small, ____.",opts:["she was useless","she was a powerful friend","Wilbur ignored her","she left no legacy"],ans:1,exp:"让步：虽小但强大"},
+ {stem:"4. 'The words were seen by everyone.' 是____语态。",opts:["主动","被动","过去完成","将来"],ans:1,exp:"were seen→被动"},
+ {stem:"5. '生命尊严'主题在____体现最明显。",opts:["Fern 救落脚猪","集市奖牌","卵囊","蛛网文字"],ans:0,exp:"Fern救猪体现尊严"},
+ {stem:"6. 蛛网象征____。",opts:["金钱","命运与爱","食物","天气"],ans:1,exp:"命运之网+爱之网"},
+ {stem:"7. 结局是 happy 还是 bittersweet？",opts:["完全快乐","苦乐参半","完全悲伤","无意义"],ans:1,exp:"失去Charlotte但希望延续"},
+ {stem:"8. Charlotte 的三个后代留在谷仓，说明____。",opts:["朋友被遗忘","友情与生命延续","Wilbur被卖","集市重开"],ans:1,exp:"后代留守=延续"}
+];
+let quizDone=false;
+function renderQuiz(){
+  const box=document.getElementById('quizList');box.innerHTML='';
+  quiz.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<div class="stem">${q.stem}</div>`+q.opts.map((o,j)=>`<div class="opt" data-q="${i}" data-o="${j}">${o}</div>`).join('');
+    box.appendChild(d);
+  });
+  box.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    if(quizDone)return;const q=+o.dataset.q;
+    box.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.classList.remove('sel'));
+    o.classList.add('sel');
+  });
+}
+document.getElementById('submitQuiz').onclick=()=>{
+  let score=0;const box=document.getElementById('quizList');
+  quiz.forEach((q,i)=>{
+    const sel=box.querySelector(`.opt[data-q="${i}"].sel`);
+    box.querySelectorAll(`.opt[data-q="${i}"]`).forEach(o=>{const j=+o.dataset.o;
+      if(j===q.ans)o.classList.add('right');else if(sel&&j===+sel.dataset.o)o.classList.add('wrong');});
+    if(sel&&+sel.dataset.o===q.ans)score++;
+  });
+  quizDone=true;const pct=Math.round(score/quiz.length*100);
+  const lv=pct>=85?'PET预备优秀 🌟':pct>=60?'KET优秀 👍':'需重读章节 📖';
+  document.getElementById('quizResult').innerHTML=`得分 <b>${score}/${quiz.length}</b>（${pct}%）→ ${lv}`;
+};
+document.getElementById('resetQuiz').onclick=()=>{quizDone=false;renderQuiz();document.getElementById('quizResult').textContent='';};
+
+/* ===== 打卡 ===== */
+function renderCheck(){
+  const n=+localStorage.getItem('cw_days')||0;
+  document.getElementById('stars').textContent='★'.repeat(n)+'☆'.repeat(22-n);
+  document.getElementById('bar').style.width=(n/22*100)+'%';
+  document.getElementById('progText').textContent=`已打卡 ${n} / 22天`;
+  const notes=JSON.parse(localStorage.getItem('cw_notes')||'[]');
+  document.getElementById('noteList').innerHTML=notes.slice(-5).reverse().map(x=>`<div>· ${x}</div>`).join('');
+}
+document.getElementById('checkToday').onclick=()=>{let n=+localStorage.getItem('cw_days')||0;if(n<22)n++;localStorage.setItem('cw_days',n);renderCheck();};
+document.getElementById('resetCheck').onclick=()=>{localStorage.setItem('cw_days',0);renderCheck();};
+document.getElementById('saveNote').onclick=()=>{const t=document.getElementById('note').value.trim();if(!t)return;
+  const a=JSON.parse(localStorage.getItem('cw_notes')||'[]');a.push(t);localStorage.setItem('cw_notes',JSON.stringify(a));document.getElementById('note').value='';renderCheck();};
+
+renderChapList();renderQuiz();renderCheck();bindSpk(document.getElementById('home'));
+</script>
+</body>
+</html>
